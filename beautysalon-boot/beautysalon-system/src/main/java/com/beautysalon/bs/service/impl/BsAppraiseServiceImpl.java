@@ -1,0 +1,56 @@
+package com.beautysalon.bs.service.impl;
+
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import com.beautysalon.common.utils.StringUtils;
+import java.util.List;
+import java.util.Map;
+import com.beautysalon.bs.mapper.BsAppraiseMapper;
+import com.beautysalon.bs.domain.BsAppraise;
+import com.beautysalon.bs.service.IBsAppraiseService;
+
+/**
+ * 评价Service业务层处理
+ *
+ * @author ruoyi
+ * @date 2024-02-29
+ */
+@Service
+public class BsAppraiseServiceImpl extends ServiceImpl<BsAppraiseMapper, BsAppraise> implements IBsAppraiseService {
+
+    @Autowired
+    private BsAppraiseMapper bsAppraiseMapper;
+
+    /**
+     * 查询评价列表
+     *
+     * @param bsAppraise 评价
+     * @return 评价
+     */
+    @Override
+    public List<BsAppraise> selectBsAppraiseList(BsAppraise bsAppraise)
+    {
+        List<BsAppraise> bsAppraiseList = bsAppraiseMapper.selectList(buildQueryWrapper(bsAppraise));
+        return bsAppraiseList;
+    }
+
+
+    private LambdaQueryWrapper<BsAppraise> buildQueryWrapper(BsAppraise query) {
+        Map<String, Object> params = query.getParams();
+        LambdaQueryWrapper<BsAppraise> lqw = Wrappers.lambdaQuery();
+        lqw.eq(StringUtils.isNotBlank(query.getType()), BsAppraise::getType, query.getType());
+        lqw.eq(query.getParentId() != null, BsAppraise::getParentId, query.getParentId());
+        lqw.eq(StringUtils.isNotBlank(query.getUserId()), BsAppraise::getUserId, query.getUserId());
+        lqw.eq(StringUtils.isNotBlank(query.getOrderId()), BsAppraise::getOrderId, query.getOrderId());
+        lqw.eq(StringUtils.isNotBlank(query.getProjectId()), BsAppraise::getProjectId, query.getProjectId());
+        lqw.eq(query.getScore() != null, BsAppraise::getScore, query.getScore());
+        lqw.eq(StringUtils.isNotBlank(query.getComment()), BsAppraise::getComment, query.getComment());
+        lqw.eq(StringUtils.isNotBlank(query.getPics()), BsAppraise::getPics, query.getPics());
+        lqw.orderByDesc(BsAppraise::getCreateTime);
+        return lqw;
+    }
+
+}
