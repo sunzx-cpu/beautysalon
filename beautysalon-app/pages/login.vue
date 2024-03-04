@@ -1,9 +1,7 @@
 <template>
   <view class="normal-login-container">
     <view class="logo-content align-center justify-center flex">
-      <image style="width: 100rpx;height: 100rpx;" :src="globalConfig.appInfo.logo" mode="widthFix">
-      </image>
-      <text class="title">若依移动端登录</text>
+      <text class="title">美容院线上问诊与挂号APP</text>
     </view>
     <view class="login-form-content">
       <view class="input-item flex align-center">
@@ -45,20 +43,20 @@
     data() {
       return {
         codeUrl: "",
-        captchaEnabled: true,
+        captchaEnabled: false,
         // 用户注册开关
-        register: false,
+        register: true,
         globalConfig: getApp().globalData.config,
         loginForm: {
-          username: "admin",
-          password: "admin123",
+          username: "18888888888",
+          password: "123456",
           code: "",
           uuid: ''
         }
       }
     },
     created() {
-      this.getCode()
+      // this.getCode()
     },
     methods: {
       // 用户注册

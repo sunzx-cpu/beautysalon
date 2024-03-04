@@ -95,7 +95,7 @@
 
     <el-table v-loading="loading" :data="appointmentList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键" align="center" prop="id" />
+      <el-table-column label="序号" type="index" align="center" />
       <el-table-column label="排班id" align="center" prop="scheduleId" />
       <el-table-column label="用户id" align="center" prop="userId" />
       <el-table-column label="排班日期" align="center" prop="workDate" width="180">

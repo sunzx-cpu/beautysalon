@@ -1,0 +1,20 @@
+{
+    "id": "suixiang-jhpay",
+    "name": "jhpay几何支付收银台",
+    "displayName": "jhpay几何支付收银台",
+    "version": "1.03",
+    "description": "支持支付宝、微信、银联，H5、APP、微信小程序、公众号多个平台适用。",
+    "keywords": [
+        "支付",
+        "收银台",
+        "联合支付",
+        "支付宝",
+        "微信支付"
+    ],
+    "dcloudext": {
+        "category": [
+            "前端组件",
+            "通用组件"
+        ]
+    }
+}

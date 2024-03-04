@@ -77,6 +77,11 @@ public class SysRegisterService
         {
             sysUser.setNickName(username);
             sysUser.setPassword(SecurityUtils.encryptPassword(password));
+            sysUser.setAge(registerBody.getAge());
+            sysUser.setSex(registerBody.getSex());
+            sysUser.setPhonenumber(registerBody.getPhonenumber());
+            sysUser.setSkin(registerBody.getSkin());
+            sysUser.setAllergyHistory(registerBody.getAllergyHistory());
             boolean regFlag = userService.registerUser(sysUser);
             if (!regFlag)
             {

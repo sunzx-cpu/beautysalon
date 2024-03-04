@@ -18,5 +18,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="remark"    column="remark" />
     </resultMap>
 
+    <select id="selectBsCategoryList" parameterType="BsCategory" resultMap="BsCategoryResult">
+        select * from bs_category
+        <where>
+            <if test="name != null and name != ''">
+                AND name like concat('%', #{name}, '%')
+            </if>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            <if test="pid != null">
+                AND pid = #{pid}
+            </if>
+        </where>
+        order by pid
+    </select>
+
 
 </mapper>

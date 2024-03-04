@@ -1,18 +1,19 @@
 package com.beautysalon.bs.domain;
 
-import java.math.BigDecimal;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.beautysalon.common.annotation.Excel;
+import com.beautysalon.common.core.domain.BaseEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import com.beautysalon.common.annotation.Excel;
-import com.beautysalon.common.core.domain.BaseEntity;
+
+import java.math.BigDecimal;
 
 /**
  * 项目对象 bs_project
@@ -63,7 +64,9 @@ public class BsProject extends BaseEntity
     /** 分类id */
     @Excel(name = "分类id")
     @ApiModelProperty("分类id")
-    private String categoryId;
+    private Long categoryId;
+    @TableField(exist = false)
+    private String categoryName;
 
     /** 项目价格 */
     @Excel(name = "项目价格")
@@ -78,5 +81,9 @@ public class BsProject extends BaseEntity
     /** 删除标志（0代表存在 2代表删除） */
     @ApiModelProperty("删除标志（0代表存在 2代表删除）")
     private String delFlag;
+
+    private Long userId;
+    @TableField(exist = false)
+    private String nickName;
 
 }

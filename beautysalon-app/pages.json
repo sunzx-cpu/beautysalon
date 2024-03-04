@@ -12,13 +12,13 @@
   }, {
     "path": "pages/index",
     "style": {
-      "navigationBarTitleText": "若依移动端框架",
+      "navigationBarTitleText": "项目预约",
       "navigationStyle": "custom"
     }
   }, {
-    "path": "pages/work/index",
+    "path": "pages/online_consultation/index",
     "style": {
-      "navigationBarTitleText": "工作台"
+      "navigationBarTitleText": "线上问诊"
     }
   }, {
     "path": "pages/mine/index",
@@ -50,26 +50,30 @@
     "style": {
       "navigationBarTitleText": "应用设置"
     }
-  }, {
-    "path": "pages/mine/help/index",
-    "style": {
-      "navigationBarTitleText": "常见问题"
-    }
-  }, {
-    "path": "pages/mine/about/index",
-    "style": {
-      "navigationBarTitleText": "关于我们"
-    }
-  }, {
-    "path": "pages/common/webview/index",
-    "style": {
-      "navigationBarTitleText": "浏览网页"
-    }
-  }, {
-    "path": "pages/common/textview/index",
-    "style": {
-      "navigationBarTitleText": "浏览文本"
-    }
+  },
+  {
+  	"path" : "pages/project/index",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "项目列表",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+  {
+  	"path" : "pages/project/appointment",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "预约",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+  {
+  	"path" : "pages/mine/appointment/index",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "我的预约",
+  		"enablePullDownRefresh" : false
+  	}
   }],
   "tabBar": {
     "color": "#000000",
@@ -78,25 +82,30 @@
     "backgroundColor": "#ffffff",
     "list": [{
         "pagePath": "pages/index",
-        "iconPath": "static/images/tabbar/home.png",
-        "selectedIconPath": "static/images/tabbar/home_.png",
-        "text": "首页"
+        "iconPath": "static/images/tabbar/xmyy.png",
+        "selectedIconPath": "static/images/tabbar/xmyy_.png",
+        "text": "项目预约"
       }, {
-        "pagePath": "pages/work/index",
-        "iconPath": "static/images/tabbar/work.png",
-        "selectedIconPath": "static/images/tabbar/work_.png",
-        "text": "工作台"
+        "pagePath": "pages/online_consultation/index",
+        "iconPath": "static/images/tabbar/xswz.png",
+        "selectedIconPath": "static/images/tabbar/xswz_.png",
+        "text": "线上问诊"
+      }, {
+        "pagePath": "pages/online_shop/index",
+        "iconPath": "static/images/tabbar/xssc.png",
+        "selectedIconPath": "static/images/tabbar/xssc_.png",
+        "text": "线上商城"
       }, {
         "pagePath": "pages/mine/index",
-        "iconPath": "static/images/tabbar/mine.png",
-        "selectedIconPath": "static/images/tabbar/mine_.png",
+        "iconPath": "static/images/tabbar/wd.png",
+        "selectedIconPath": "static/images/tabbar/wd_.png",
         "text": "我的"
       }
     ]
   },
   "globalStyle": {
     "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "RuoYi",
+    "navigationBarTitleText": "beautysalon-app",
     "navigationBarBackgroundColor": "#FFFFFF"
   }
 }

@@ -1,17 +1,16 @@
 package com.beautysalon.bs.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.beautysalon.common.annotation.Excel;
+import com.beautysalon.common.core.domain.BaseEntity;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import com.beautysalon.common.annotation.Excel;
-import com.beautysalon.common.core.domain.BaseEntity;
 
 /**
  * 评价对象 bs_appraise
@@ -47,7 +46,7 @@ public class BsAppraise extends BaseEntity
     /** 用户id */
     @Excel(name = "用户id")
     @ApiModelProperty("用户id")
-    private String userId;
+    private Long userId;
 
     /** 订单id */
     @Excel(name = "订单id")

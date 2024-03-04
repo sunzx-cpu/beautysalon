@@ -1,16 +1,20 @@
 package com.beautysalon.common.core.domain.entity;
 
-import java.util.Date;
-import java.util.List;
-import javax.validation.constraints.*;
-import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.apache.commons.lang3.builder.ToStringStyle;
 import com.beautysalon.common.annotation.Excel;
 import com.beautysalon.common.annotation.Excel.ColumnType;
 import com.beautysalon.common.annotation.Excel.Type;
 import com.beautysalon.common.annotation.Excels;
 import com.beautysalon.common.core.domain.BaseEntity;
 import com.beautysalon.common.xss.Xss;
+import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringStyle;
+
+import javax.validation.constraints.Email;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
+import java.math.BigDecimal;
+import java.util.Date;
+import java.util.List;
 
 /**
  * 用户对象 sys_user
@@ -88,6 +92,43 @@ public class SysUser extends BaseEntity
 
     /** 角色ID */
     private Long roleId;
+
+    private BigDecimal balance;
+    private Integer age;
+    private String skin;
+    private String allergyHistory;
+
+    public Integer getAge() {
+        return age;
+    }
+
+    public void setAge(Integer age) {
+        this.age = age;
+    }
+
+    public String getSkin() {
+        return skin;
+    }
+
+    public void setSkin(String skin) {
+        this.skin = skin;
+    }
+
+    public String getAllergyHistory() {
+        return allergyHistory;
+    }
+
+    public void setAllergyHistory(String allergyHistory) {
+        this.allergyHistory = allergyHistory;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
+    }
 
     public SysUser()
     {

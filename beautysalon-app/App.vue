@@ -30,5 +30,6 @@
 </script>
 
 <style lang="scss">
+  @import '@/node_modules/vant/lib/index.css';
   @import '@/static/scss/index.scss'
 </style>

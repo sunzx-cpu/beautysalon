@@ -9,6 +9,15 @@ export function listProject(query) {
   })
 }
 
+// 查询项目列表
+export function getListProject(query) {
+  return request({
+    url: '/bs/project/getList',
+    method: 'get',
+    params: query
+  })
+}
+
 // 查询项目详细
 export function getProject(id) {
   return request({

@@ -1,28 +1,22 @@
 package com.beautysalon.bs.controller;
 
-import java.util.List;
-import java.util.Arrays;
-import javax.servlet.http.HttpServletResponse;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import com.beautysalon.bs.domain.BsProject;
+import com.beautysalon.bs.service.IBsProjectService;
 import com.beautysalon.common.annotation.Log;
 import com.beautysalon.common.core.controller.BaseController;
 import com.beautysalon.common.core.domain.AjaxResult;
-import com.beautysalon.common.enums.BusinessType;
-import com.beautysalon.bs.domain.BsProject;
-import com.beautysalon.bs.service.IBsProjectService;
-import com.beautysalon.common.utils.poi.ExcelUtil;
 import com.beautysalon.common.core.page.TableDataInfo;
+import com.beautysalon.common.enums.BusinessType;
+import com.beautysalon.common.utils.poi.ExcelUtil;
+import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletResponse;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * 项目Controller
@@ -49,6 +43,18 @@ public class BsProjectController extends BaseController
         startPage();
         List<BsProject> list = bsProjectService.selectBsProjectList(bsProject);
         return getDataTable(list);
+    }
+
+    /**
+     * 查询项目列表
+     */
+    @ApiOperation("查询项目列表")
+    @PreAuthorize("@ss.hasPermi('bs:project:list')")
+    @GetMapping("/getList")
+    public AjaxResult getList(BsProject bsProject)
+    {
+        List<BsProject> list = bsProjectService.selectBsProjectList(bsProject);
+        return success(list);
     }
 
     /**

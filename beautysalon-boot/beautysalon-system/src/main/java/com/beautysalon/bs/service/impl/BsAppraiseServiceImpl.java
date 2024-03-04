@@ -1,16 +1,17 @@
 package com.beautysalon.bs.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.beautysalon.bs.domain.BsAppraise;
+import com.beautysalon.bs.mapper.BsAppraiseMapper;
+import com.beautysalon.bs.service.IBsAppraiseService;
 import com.beautysalon.common.utils.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Map;
-import com.beautysalon.bs.mapper.BsAppraiseMapper;
-import com.beautysalon.bs.domain.BsAppraise;
-import com.beautysalon.bs.service.IBsAppraiseService;
 
 /**
  * 评价Service业务层处理
@@ -43,7 +44,7 @@ public class BsAppraiseServiceImpl extends ServiceImpl<BsAppraiseMapper, BsAppra
         LambdaQueryWrapper<BsAppraise> lqw = Wrappers.lambdaQuery();
         lqw.eq(StringUtils.isNotBlank(query.getType()), BsAppraise::getType, query.getType());
         lqw.eq(query.getParentId() != null, BsAppraise::getParentId, query.getParentId());
-        lqw.eq(StringUtils.isNotBlank(query.getUserId()), BsAppraise::getUserId, query.getUserId());
+        lqw.eq(query.getUserId() != null, BsAppraise::getUserId, query.getUserId());
         lqw.eq(StringUtils.isNotBlank(query.getOrderId()), BsAppraise::getOrderId, query.getOrderId());
         lqw.eq(StringUtils.isNotBlank(query.getProjectId()), BsAppraise::getProjectId, query.getProjectId());
         lqw.eq(query.getScore() != null, BsAppraise::getScore, query.getScore());

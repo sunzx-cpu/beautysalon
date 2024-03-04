@@ -1,46 +1,21 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="项目id" prop="projectId">
-        <el-input
-          v-model="queryParams.projectId"
-          placeholder="请输入项目id"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="排班日期" prop="workDate">
-        <el-date-picker clearable
-          v-model="queryParams.workDate"
-          type="date"
-          value-format="yyyy-MM-dd"
+        <el-date-picker clearable v-model="queryParams.workDate" type="date" value-format="yyyy-MM-dd"
           placeholder="请选择排班日期">
         </el-date-picker>
       </el-form-item>
       <el-form-item label="开始时间" prop="startTime">
-        <el-input
-          v-model="queryParams.startTime"
-          placeholder="请输入开始时间"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.startTime" placeholder="请输入开始时间" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item label="结束时间" prop="endTime">
-        <el-input
-          v-model="queryParams.endTime"
-          placeholder="请输入结束时间"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.endTime" placeholder="请输入结束时间" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
-      <el-form-item label="状态 0可预约 1已预约" prop="status">
-        <el-select v-model="queryParams.status" placeholder="请选择状态 0可预约 1已预约" clearable>
-          <el-option
-            v-for="dict in dict.type.appointment_status"
-            :key="dict.value"
-            :label="dict.label"
-            :value="dict.value"
-          />
+      <el-form-item label="状态" prop="status">
+        <el-select v-model="queryParams.status" placeholder="请选择状态" clearable>
+          <el-option v-for="dict in dict.type.appointment_status" :key="dict.value" :label="dict.label"
+            :value="dict.value" />
         </el-select>
       </el-form-item>
       <el-form-item>
@@ -51,54 +26,28 @@
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="el-icon-plus"
-          size="mini"
-          @click="handleAdd"
-          v-hasPermi="['bs:schedule:add']"
-        >新增</el-button>
+        <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="handleAdd"
+          v-hasPermi="['bs:schedule:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="el-icon-edit"
-          size="mini"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['bs:schedule:edit']"
-        >修改</el-button>
+        <el-button type="success" plain icon="el-icon-edit" size="mini" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['bs:schedule:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="el-icon-delete"
-          size="mini"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['bs:schedule:remove']"
-        >删除</el-button>
+        <el-button type="danger" plain icon="el-icon-delete" size="mini" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['bs:schedule:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="el-icon-download"
-          size="mini"
-          @click="handleExport"
-          v-hasPermi="['bs:schedule:export']"
-        >导出</el-button>
+        <el-button type="warning" plain icon="el-icon-download" size="mini" @click="handleExport"
+          v-hasPermi="['bs:schedule:export']">导出</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="scheduleList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键" align="center" prop="id" />
-      <el-table-column label="项目id" align="center" prop="projectId" />
+      <el-table-column label="序号" type="index" align="center" />
+      <el-table-column label="项目名称" align="center" prop="projectName" />
       <el-table-column label="排班日期" align="center" prop="workDate" width="180">
         <template slot-scope="scope">
           <span>{{ parseTime(scope.row.workDate, '{y}-{m}-{d}') }}</span>
@@ -106,75 +55,53 @@
       </el-table-column>
       <el-table-column label="开始时间" align="center" prop="startTime" />
       <el-table-column label="结束时间" align="center" prop="endTime" />
-      <el-table-column label="状态 0可预约 1已预约" align="center" prop="status">
+      <el-table-column label="状态" align="center" prop="status">
         <template slot-scope="scope">
-          <dict-tag :options="dict.type.appointment_status" :value="scope.row.status"/>
+          <dict-tag :options="dict.type.appointment_status" :value="scope.row.status" />
         </template>
       </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
-            @click="handleUpdate(scope.row)"
-            v-hasPermi="['bs:schedule:edit']"
-          >修改</el-button>
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-delete"
-            @click="handleDelete(scope.row)"
-            v-hasPermi="['bs:schedule:remove']"
-          >删除</el-button>
+          <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
+            v-hasPermi="['bs:schedule:edit']">修改</el-button>
+          <el-button size="mini" type="text" icon="el-icon-delete" @click="handleDelete(scope.row)"
+            v-hasPermi="['bs:schedule:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
-    
-    <pagination
-      v-show="total>0"
-      :total="total"
-      :page.sync="queryParams.pageNum"
-      :limit.sync="queryParams.pageSize"
-      @pagination="getList"
-    />
+
+    <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+      @pagination="getList" />
 
     <!-- 添加或修改排班对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="项目id" prop="projectId">
-          <el-input v-model="form.projectId" placeholder="请输入项目id" />
+        <el-form-item label="项目" prop="projectId">
+          <el-select v-model="form.projectId" placeholder="请选择项目">
+            <el-option v-for="project in projectList" :key="project.id" :label="project.name"
+              :value="project.id"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item label="排班日期" prop="workDate">
-          <el-date-picker clearable
-            v-model="form.workDate"
-            type="date"
-            value-format="yyyy-MM-dd"
-            placeholder="请选择排班日期">
+          <el-date-picker clearable v-model="form.workDate" type="date" value-format="yyyy-MM-dd" placeholder="请选择排班日期">
           </el-date-picker>
         </el-form-item>
         <el-form-item label="开始时间" prop="startTime">
-          <el-input v-model="form.startTime" placeholder="请输入开始时间" />
+          <el-time-select v-model="form.startTime" :picker-options="{
+            start: '09:00',
+            step: '01:00',
+            end: '18:00'
+          }" placeholder="选择开始时间">
+          </el-time-select>
         </el-form-item>
         <el-form-item label="结束时间" prop="endTime">
-          <el-input v-model="form.endTime" placeholder="请输入结束时间" />
-        </el-form-item>
-        <el-form-item label="状态 0可预约 1已预约" prop="status">
-          <el-select v-model="form.status" placeholder="请选择状态 0可预约 1已预约">
-            <el-option
-              v-for="dict in dict.type.appointment_status"
-              :key="dict.value"
-              :label="dict.label"
-              :value="parseInt(dict.value)"
-            ></el-option>
-          </el-select>
-        </el-form-item>
-        <el-form-item label="删除标志" prop="delFlag">
-          <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
-        </el-form-item>
-        <el-form-item label="备注" prop="remark">
-          <el-input v-model="form.remark" placeholder="请输入备注" />
+          <el-time-select v-model="form.endTime" :picker-options="{
+            start: '09:00',
+            step: '01:00',
+            end: '18:00'
+          }" placeholder="选择结束时间">
+          </el-time-select>
         </el-form-item>
       </el-form>
       <div slot="footer" class="dialog-footer">
@@ -187,6 +114,7 @@
 
 <script>
 import { listSchedule, getSchedule, delSchedule, addSchedule, updateSchedule } from "@/api/bs/schedule";
+import { getListProject } from "@/api/bs/project";
 
 export default {
   name: "Schedule",
@@ -207,6 +135,7 @@ export default {
       total: 0,
       // 排班表格数据
       scheduleList: [],
+      projectList: [],
       // 弹出层标题
       title: "",
       // 是否显示弹出层
@@ -239,6 +168,12 @@ export default {
         this.scheduleList = response.rows;
         this.total = response.total;
         this.loading = false;
+      });
+    },
+    /** 查询项目列表 */
+    getProjectList() {
+      getListProject(this.queryParams).then(response => {
+        this.projectList = response.data;
       });
     },
     // 取消按钮
@@ -277,18 +212,20 @@ export default {
     // 多选框选中数据
     handleSelectionChange(selection) {
       this.ids = selection.map(item => item.id)
-      this.single = selection.length!==1
+      this.single = selection.length !== 1
       this.multiple = !selection.length
     },
     /** 新增按钮操作 */
     handleAdd() {
       this.reset();
+      this.getProjectList()
       this.open = true;
       this.title = "添加排班";
     },
     /** 修改按钮操作 */
     handleUpdate(row) {
       this.reset();
+      this.getProjectList()
       const id = row.id || this.ids
       getSchedule(id).then(response => {
         this.form = response.data;
@@ -319,12 +256,12 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除排班编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除排班编号为"' + ids + '"的数据项？').then(function () {
         return delSchedule(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => { });
     },
     /** 导出按钮操作 */
     handleExport() {

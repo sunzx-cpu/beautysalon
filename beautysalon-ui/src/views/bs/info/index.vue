@@ -95,7 +95,7 @@
 
     <el-table v-loading="loading" :data="infoList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键" align="center" prop="id" />
+      <el-table-column label="序号" type="index" align="center" />
       <el-table-column label="订单id" align="center" prop="orderId" />
       <el-table-column label="项目id" align="center" prop="projectId" />
       <el-table-column label="项目名称" align="center" prop="name" />

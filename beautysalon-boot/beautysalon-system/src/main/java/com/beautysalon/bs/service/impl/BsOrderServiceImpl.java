@@ -1,16 +1,17 @@
 package com.beautysalon.bs.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.beautysalon.bs.domain.BsOrder;
+import com.beautysalon.bs.mapper.BsOrderMapper;
+import com.beautysalon.bs.service.IBsOrderService;
 import com.beautysalon.common.utils.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Map;
-import com.beautysalon.bs.mapper.BsOrderMapper;
-import com.beautysalon.bs.domain.BsOrder;
-import com.beautysalon.bs.service.IBsOrderService;
 
 /**
  * 订单Service业务层处理
@@ -31,8 +32,7 @@ public class BsOrderServiceImpl extends ServiceImpl<BsOrderMapper, BsOrder> impl
      * @return 订单
      */
     @Override
-    public List<BsOrder> selectBsOrderList(BsOrder bsOrder)
-    {
+    public List<BsOrder> selectBsOrderList(BsOrder bsOrder) {
         List<BsOrder> bsOrderList = bsOrderMapper.selectList(buildQueryWrapper(bsOrder));
         return bsOrderList;
     }
@@ -50,6 +50,12 @@ public class BsOrderServiceImpl extends ServiceImpl<BsOrderMapper, BsOrder> impl
         lqw.like(StringUtils.isNotBlank(query.getDeliveryName()), BsOrder::getDeliveryName, query.getDeliveryName());
         lqw.eq(StringUtils.isNotBlank(query.getDeliveryPhone()), BsOrder::getDeliveryPhone, query.getDeliveryPhone());
         lqw.eq(StringUtils.isNotBlank(query.getDeliveryAddress()), BsOrder::getDeliveryAddress, query.getDeliveryAddress());
+        lqw.eq(query.getScheduleId() != null, BsOrder::getScheduleId, query.getScheduleId());
+        lqw.eq(query.getDoctorId() != null, BsOrder::getDoctorId, query.getDoctorId());
+        lqw.eq(query.getWorkDate() != null, BsOrder::getWorkDate, query.getWorkDate());
+        lqw.eq(StringUtils.isNotBlank(query.getStartTime()), BsOrder::getStartTime, query.getStartTime());
+        lqw.eq(StringUtils.isNotBlank(query.getEndTime()), BsOrder::getEndTime, query.getEndTime());
+        lqw.orderByDesc(BsOrder::getCreateTime);
         lqw.orderByDesc(BsOrder::getCreateTime);
         return lqw;
     }

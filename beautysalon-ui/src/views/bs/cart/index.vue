@@ -71,7 +71,7 @@
 
     <el-table v-loading="loading" :data="cartList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键" align="center" prop="id" />
+      <el-table-column label="序号" type="index" align="center" />
       <el-table-column label="用户ID" align="center" prop="userId" />
       <el-table-column label="商品id" align="center" prop="goodsId" />
       <el-table-column label="商品数量" align="center" prop="cartNum" />

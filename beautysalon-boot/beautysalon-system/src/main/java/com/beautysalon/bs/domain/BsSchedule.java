@@ -1,19 +1,20 @@
 package com.beautysalon.bs.domain;
 
-import java.util.Date;
-import com.fasterxml.jackson.annotation.JsonFormat;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.beautysalon.common.annotation.Excel;
+import com.beautysalon.common.core.domain.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModel;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.Accessors;
-import com.beautysalon.common.annotation.Excel;
-import com.beautysalon.common.core.domain.BaseEntity;
+
+import java.util.Date;
 
 /**
  * 排班对象 bs_schedule
@@ -40,6 +41,8 @@ public class BsSchedule extends BaseEntity
     @Excel(name = "项目id")
     @ApiModelProperty("项目id")
     private Long projectId;
+    @TableField(exist = false)
+    private String projectName;
 
     /** 排班日期 */
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -60,10 +63,9 @@ public class BsSchedule extends BaseEntity
     /** 状态 0可预约 1已预约 */
     @Excel(name = "状态 0可预约 1已预约")
     @ApiModelProperty("状态 0可预约 1已预约")
-    private Long status;
+    private String status;
 
     /** 删除标志（0代表存在 2代表删除） */
     @ApiModelProperty("删除标志（0代表存在 2代表删除）")
     private String delFlag;
-
 }
