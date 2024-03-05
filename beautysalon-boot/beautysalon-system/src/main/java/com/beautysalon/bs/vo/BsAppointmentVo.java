@@ -1,6 +1,7 @@
 package com.beautysalon.bs.vo;
 
 import com.beautysalon.common.annotation.Excel;
+import com.beautysalon.common.core.domain.BaseEntity;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
@@ -9,7 +10,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 
 @Data
-public class BsAppointmentVo {
+public class BsAppointmentVo extends BaseEntity {
 
     /** 主键 */
     @ApiModelProperty("主键")
@@ -102,8 +103,11 @@ public class BsAppointmentVo {
     private String descript;
 
     private Long doctorId;
-
     private String doctorName;
-
     private String isEvaluate;
+    private String nickName;
+    private String sex;
+    private Integer age;
+    private String skin;
+    private String allergyHistory;
 }

@@ -84,6 +84,7 @@
 				Api.getProjectList({
 					pageNum: pageNum,
 					pageSize: pageSize,
+					type: '0'
 				}).then(res => {
 					const list = res.rows
 					list.forEach(item => {

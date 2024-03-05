@@ -8,9 +8,9 @@
 		<view>
 			<uni-card margin="0">
 				<view style="font-size: 16px;font-weight: bold;color: #000;">{{project.name}}</view>
-				<view style="font-size: 14px;">{{project.descript}}</view>
-				<view style="font-size: 14px;color: red;">￥{{project.price}}</view>
-				<view class="uni-body">{{project.detail}}</view>
+				<view style="font-size: 14px;margin-top: 10px;">{{project.descript}}</view>
+				<view style="font-size: 20px;color: red;margin-top: 10px;margin-bottom: 10px;">￥{{project.price}}</view>
+				<u-parse :content="project.detail" ></u-parse>
 			</uni-card>
 			<pretty-times ref="prettyTimes" @change="appointSubmit" :timeInterval="1" :dateArr="dateArr"
 				:timeArr="timeArr" :scheduleList="scheduleList" @selectDate="selectDate"></pretty-times>
@@ -46,7 +46,9 @@
 		methods: {
 			// 查询排班列表
 			getScheduleList() {
-				Api.getScheduleList().then(res => {
+				Api.getScheduleList({
+					projectId: this.project.id
+				}).then(res => {
 					this.dateArr = res.data.dateArr
 					this.timeArr = res.data.scheduleList[this.dateArr[0]]
 					this.scheduleList = res.data.scheduleList

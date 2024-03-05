@@ -37,6 +37,18 @@
 									<view class="item-right-v1 induce">
 										<text class="rate-text1">服务医师：{{item.doctorName}}</text>
 									</view>
+									<view class="item-right-v1 induce">
+										<text class="rate-text1">预约人：{{item.nickName}}</text>
+									</view>
+									<view class="item-right-v1 induce">
+										<text class="rate-text1">性别：{{item.sex === '0' ? '男' : '女'}}</text>
+									</view>
+									<view class="item-right-v1 induce">
+										<text class="rate-text1">年龄：{{item.age}}</text>
+									</view>
+									<view class="item-right-v1 induce">
+										<text class="rate-text1">肤质：{{skinTypeOptions.find(f => f.value === item.skin).text}}</text>
+									</view>
 									<view class="item-right-v2">
 										<view class="v2-fh">￥<text class="v2-price">{{item.totalPrice}}</text></view>
 										<view class="v2-num"> x 1</view>
@@ -102,11 +114,21 @@
 					comment: '',
 					score: 0,
 					orderId: ''
-				}
+				},
+				skinTypeOptions: [],
 			}
 		},
 		onLoad() {
 			this.getInfo()
+			this.getDicts("skin_type").then(response => {
+				response.data.forEach(item => {
+					let params = {
+						value: item.dictValue,
+						text: item.dictLabel
+					}
+					this.skinTypeOptions.push(params);
+				})
+			});
 		},
 		methods: {
 			getInfo() {
@@ -124,7 +146,8 @@
 				Api.getAppointmentList({
 					pageNum: pageNum,
 					pageSize: pageSize,
-					status: this.status
+					status: this.status,
+					orderType: '0'
 				}).then(res => {
 					const list = res.rows
 					list.forEach(item => {
@@ -181,7 +204,7 @@
 					this.$toast(res.msg);
 					this.$refs.paging.reload()
 				})
-			}
+			},
 		}
 	}
 </script>

@@ -74,6 +74,46 @@
   		"navigationBarTitleText" : "我的预约",
   		"enablePullDownRefresh" : false
   	}
+  },
+  {
+  	"path" : "pages/mine/message/index",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "我的留言",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+  {
+  	"path" : "pages/online_shop/index",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "线上商城",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+  {
+  	"path" : "pages/online_shop/detail",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "商品详情",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+  {
+  	"path" : "pages/online_shop/cart",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "购物车",
+  		"enablePullDownRefresh" : false
+  	}
+  },
+  {
+  	"path" : "pages/mine/order/index",
+  	"style" : 
+  	{
+  		"navigationBarTitleText" : "我的订单",
+  		"enablePullDownRefresh" : false
+  	}
   }],
   "tabBar": {
     "color": "#000000",

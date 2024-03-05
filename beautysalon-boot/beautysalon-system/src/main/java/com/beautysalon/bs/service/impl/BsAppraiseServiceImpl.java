@@ -43,8 +43,13 @@ public class BsAppraiseServiceImpl extends ServiceImpl<BsAppraiseMapper, BsAppra
         Map<String, Object> params = query.getParams();
         LambdaQueryWrapper<BsAppraise> lqw = Wrappers.lambdaQuery();
         lqw.eq(StringUtils.isNotBlank(query.getType()), BsAppraise::getType, query.getType());
-        lqw.eq(query.getParentId() != null, BsAppraise::getParentId, query.getParentId());
+        if (query.getType().equals("2")) {
+            lqw.isNull(BsAppraise::getParentId);
+        } else {
+            lqw.eq(query.getParentId() != null, BsAppraise::getParentId, query.getParentId());
+        }
         lqw.eq(query.getUserId() != null, BsAppraise::getUserId, query.getUserId());
+        lqw.eq(query.getDoctorId() != null, BsAppraise::getDoctorId, query.getDoctorId());
         lqw.eq(StringUtils.isNotBlank(query.getOrderId()), BsAppraise::getOrderId, query.getOrderId());
         lqw.eq(StringUtils.isNotBlank(query.getProjectId()), BsAppraise::getProjectId, query.getProjectId());
         lqw.eq(query.getScore() != null, BsAppraise::getScore, query.getScore());

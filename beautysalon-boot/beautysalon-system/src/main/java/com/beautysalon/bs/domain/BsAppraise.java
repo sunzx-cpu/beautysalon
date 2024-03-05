@@ -1,6 +1,7 @@
 package com.beautysalon.bs.domain;
 
 import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.beautysalon.common.annotation.Excel;
@@ -11,6 +12,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.Accessors;
+
+import java.util.List;
 
 /**
  * 评价对象 bs_appraise
@@ -47,6 +50,10 @@ public class BsAppraise extends BaseEntity
     @Excel(name = "用户id")
     @ApiModelProperty("用户id")
     private Long userId;
+    @TableField(exist = false)
+    private String nickName;
+    @TableField(exist = false)
+    private String avatar;
 
     /** 订单id */
     @Excel(name = "订单id")
@@ -61,7 +68,7 @@ public class BsAppraise extends BaseEntity
     /** 分数 */
     @Excel(name = "分数")
     @ApiModelProperty("分数")
-    private Long score;
+    private Integer score;
 
     /** 评论内容 */
     @Excel(name = "评论内容")
@@ -76,5 +83,10 @@ public class BsAppraise extends BaseEntity
     /** 删除标志（0代表存在 2代表删除） */
     @ApiModelProperty("删除标志（0代表存在 2代表删除）")
     private String delFlag;
+
+    private Long doctorId;
+
+    @TableField(exist = false)
+    List<BsAppraise> childrenList;
 
 }

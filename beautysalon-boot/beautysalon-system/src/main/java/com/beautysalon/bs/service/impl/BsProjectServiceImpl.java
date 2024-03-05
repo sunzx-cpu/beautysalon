@@ -7,6 +7,7 @@ import com.beautysalon.bs.domain.BsProject;
 import com.beautysalon.bs.mapper.BsCategoryMapper;
 import com.beautysalon.bs.mapper.BsProjectMapper;
 import com.beautysalon.bs.service.IBsProjectService;
+import com.beautysalon.common.core.domain.entity.SysUser;
 import com.beautysalon.common.utils.StringUtils;
 import com.beautysalon.system.mapper.SysUserMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -43,7 +44,10 @@ public class BsProjectServiceImpl extends ServiceImpl<BsProjectMapper, BsProject
         List<BsProject> bsProjectList = bsProjectMapper.selectList(buildQueryWrapper(bsProject));
         bsProjectList.forEach(item -> {
             item.setCategoryName(bsCategoryMapper.selectById(item.getCategoryId()).getName());
-            item.setNickName(sysUserMapper.selectUserById(item.getUserId()).getNickName());
+            SysUser user = sysUserMapper.selectUserById(item.getUserId());
+            if (user != null) {
+                item.setNickName(user.getNickName());
+            }
         });
         return bsProjectList;
     }

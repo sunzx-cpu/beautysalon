@@ -25,9 +25,19 @@
 					<text class="list-text">我的预约</text>
 					<text class="navigat-arrow"><van-icon name="arrow" /></text>
 				</view>
+				<view class="center-list-item border-bottom" @click="handleToOrder">
+					<text class="list-icon color-1"><van-icon name="shop-o" /></text>
+					<text class="list-text">我的订单</text>
+					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+				</view>
 				<view class="center-list-item border-bottom" @click="handleToInfo">
 					<text class="list-icon color-1"><van-icon name="contact-o" /></text>
 					<text class="list-text">个人信息</text>
+					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+				</view>
+				<view class="center-list-item" @click="handleToMessage">
+					<text class="list-icon color-1"><van-icon name="chat-o" /></text>
+					<text class="list-text">我的留言</text>
 					<text class="navigat-arrow"><van-icon name="arrow" /></text>
 				</view>
 			</view>
@@ -98,11 +108,17 @@
 			handleToAvatar() {
 				this.$tab.navigateTo('/pages/mine/avatar/index')
 			},
+			handleToOrder() {
+				this.$tab.navigateTo('/pages/mine/order/index')
+			},
 			handleToAppointment() {
 				this.$tab.navigateTo('/pages/mine/appointment/index')
 			},
 			handleToInfo() {
 				this.$tab.navigateTo('/pages/mine/info/index')
+			},
+			handleToMessage() {
+				this.$tab.navigateTo('/pages/mine/message/index')
 			},
 			handleToEditInfo() {
 				this.$tab.navigateTo('/pages/mine/info/edit')

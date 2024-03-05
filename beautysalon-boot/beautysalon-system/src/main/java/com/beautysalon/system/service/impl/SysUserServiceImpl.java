@@ -1,15 +1,5 @@
 package com.beautysalon.system.service.impl;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-import javax.validation.Validator;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.CollectionUtils;
 import com.beautysalon.common.annotation.DataScope;
 import com.beautysalon.common.constant.UserConstants;
 import com.beautysalon.common.core.domain.entity.SysRole;
@@ -22,13 +12,20 @@ import com.beautysalon.common.utils.spring.SpringUtils;
 import com.beautysalon.system.domain.SysPost;
 import com.beautysalon.system.domain.SysUserPost;
 import com.beautysalon.system.domain.SysUserRole;
-import com.beautysalon.system.mapper.SysPostMapper;
-import com.beautysalon.system.mapper.SysRoleMapper;
-import com.beautysalon.system.mapper.SysUserMapper;
-import com.beautysalon.system.mapper.SysUserPostMapper;
-import com.beautysalon.system.mapper.SysUserRoleMapper;
+import com.beautysalon.system.mapper.*;
 import com.beautysalon.system.service.ISysConfigService;
 import com.beautysalon.system.service.ISysUserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.CollectionUtils;
+
+import javax.validation.Validator;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * 用户 业务层处理
@@ -83,6 +80,12 @@ public class SysUserServiceImpl implements ISysUserService
     @Override
     @DataScope(deptAlias = "d", userAlias = "u")
     public List<SysUser> selectAllocatedList(SysUser user)
+    {
+        return userMapper.selectAllocatedList(user);
+    }
+
+    @Override
+    public List<SysUser> selectDoctorList(SysUser user)
     {
         return userMapper.selectAllocatedList(user);
     }

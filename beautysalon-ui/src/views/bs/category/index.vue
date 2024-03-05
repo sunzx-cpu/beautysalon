@@ -66,7 +66,7 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择类型">
+          <el-select v-model="form.type" placeholder="请选择类型" @change="selectType">
             <el-option v-for="dict in dict.type.project_type" :key="dict.value" :label="dict.label"
               :value="dict.value"></el-option>
           </el-select>
@@ -154,6 +154,9 @@ export default {
         this.loading = false;
       });
     },
+    selectType(val) {
+      this.getTreeselect(val)
+    },
     /** 转换菜单数据结构 */
     normalizer(node) {
       if (node.children && !node.children.length) {
@@ -166,8 +169,10 @@ export default {
       };
     },
     /** 查询分类下拉树结构 */
-    getTreeselect() {
-      listCategory().then(response => {
+    getTreeselect(type) {
+      listCategory({
+        type: type
+      }).then(response => {
         this.categoryOptions = [];
         const category = { id: 0, name: '主类目', children: [] };
         category.children = this.handleTree(response.data, "id", "pid");

@@ -1,7 +1,8 @@
 package com.beautysalon.system.service;
 
-import java.util.List;
 import com.beautysalon.common.core.domain.entity.SysUser;
+
+import java.util.List;
 
 /**
  * 用户 业务层
@@ -25,6 +26,7 @@ public interface ISysUserService
      * @return 用户信息集合信息
      */
     public List<SysUser> selectAllocatedList(SysUser user);
+    public List<SysUser> selectDoctorList(SysUser user);
 
     /**
      * 根据条件分页查询未分配用户角色列表

@@ -70,7 +70,7 @@
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="类型" prop="type">
-          <el-select v-model="form.type" placeholder="请选择类型">
+          <el-select v-model="form.type" placeholder="请选择类型"  @change="selectType">
             <el-option v-for="dict in dict.type.project_type" :key="dict.value" :label="dict.label"
               :value="dict.value"></el-option>
           </el-select>
@@ -79,7 +79,7 @@
           <treeselect v-model="form.categoryId" :options="categoryOptions" :normalizer="normalizer" :show-count="true"
             placeholder="选择项目分类" />
         </el-form-item>
-        <el-form-item label="医师" prop="userId">
+        <el-form-item label="医师" prop="userId" v-if="showGoods">
           <el-select v-model="form.userId" placeholder="请选择医师">
             <el-option v-for="user in userList" :key="user.id" :label="user.nickName"
               :value="user.id"></el-option>
@@ -95,7 +95,7 @@
           <el-input v-model="form.descript" placeholder="请输入项目简介" />
         </el-form-item>
         <el-form-item label="项目详情">
-          <el-input v-model="form.detail" type="textarea" placeholder="请输入项目详情" />
+          <editor v-model="form.detail" :min-height="192" />
         </el-form-item>
         <el-form-item label="项目价格" prop="price">
           <el-input v-model="form.price" placeholder="请输入项目价格" />
@@ -138,6 +138,7 @@ export default {
       projectList: [],
       // 分类树选项
       categoryOptions: [],
+      userList: [],
       // 弹出层标题
       title: "",
       // 是否显示弹出层
@@ -159,7 +160,8 @@ export default {
       form: {},
       // 表单校验
       rules: {
-      }
+      },
+      showGoods: true
     };
   },
   created() {
@@ -184,6 +186,15 @@ export default {
         this.userList = res.rows
       })
     },
+    selectType(val) {
+      // console.log(val)
+      if (val === '1') {
+        this.showGoods = false
+      } else {
+        this.showGoods = true
+      }
+      this.getTreeselect(val)
+    },
     /** 转换菜单数据结构 */
     normalizer(node) {
       if (node.children && !node.children.length) {
@@ -196,8 +207,10 @@ export default {
       };
     },
     /** 查询分类下拉树结构 */
-    getTreeselect() {
-      listCategory().then(response => {
+    getTreeselect(type) {
+      listCategory({
+        type: type
+      }).then(response => {
         this.categoryOptions = [];
         const category = { id: 0, name: '主类目', children: [] };
         category.children = this.handleTree(response.data, "id", "pid");

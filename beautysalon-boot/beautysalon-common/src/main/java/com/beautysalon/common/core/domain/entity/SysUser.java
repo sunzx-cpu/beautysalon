@@ -97,6 +97,15 @@ public class SysUser extends BaseEntity
     private Integer age;
     private String skin;
     private String allergyHistory;
+    private int score;
+
+    public int getScore() {
+        return score;
+    }
+
+    public void setScore(int score) {
+        this.score = score;
+    }
 
     public Integer getAge() {
         return age;
