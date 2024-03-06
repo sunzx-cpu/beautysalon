@@ -1,37 +1,50 @@
 <template>
-	<view class="work-container">
-		<van-search v-model="searchVal" show-action placeholder="请输入搜索关键词" @search="onSearch">
-			<template #action>
-				<div @click="onSearch">搜索</div>
-			</template>
-		</van-search>
-		<z-paging ref="paging" v-model="doctorList" safe-area-inset-bottom use-page-scroll @query="getDoctorList">
-			<van-card :style="index === 0 ? 'margin-top: 0;' : ''" v-for="(doctor, index) in doctorList" :key="index"
-				lazy-load>
-				<template #thumb>
-					<image mode="widthFix" :src="doctor.avatar"></image>
-				</template>
-				<template #title>
-					<view style="font-weight: bold;font-size: 16px;">{{doctor.nickName}}</view>
-				</template>
-				<template #desc>
-					<view style="font-size: 14px;">{{doctor.remark}}</view>
-				</template>
-				<template #price>
-					<view>评分：
-						<van-rate v-model="doctor.score" :size="25" color="#ffd21e" void-icon="star"
-							void-color="#eee" />
+	<view class="content">
+		<view class="margin">
+			<u-search v-model="searchVal" shape="round" :clearabled="true" placeholder="请输入搜索关键词" :show-action="true"
+				action-text="搜索" :animation="true" @search="onSearch" @custom="onSearch">
+			</u-search>
+		</view>
+		<view class="me-center">
+			<z-paging ref="paging" v-model="doctorList" @query="getDoctorList" safe-area-inset-bottom use-page-scroll>
+				<view class="list-tab">
+					<view class="item-ul" v-for="(doctor, index) in doctorList" :key="index">
+						<view class="item-li">
+							<view class="item-content">
+								<view class="item-left">
+									<u-image width="70px" height="70px" mode="widthFix" :src="doctor.avatar"></u-image>
+								</view>
+								<view class="item-right">
+									<view class="item-right-v1">
+										<text class="item-title">{{doctor.nickName}}</text>
+									</view>
+									<view class="item-right-v1">
+										<text class="rate-text2">{{doctor.remark}}</text>
+									</view>
+									<view class="item-right-v1 induce">
+										<text class="rate-text1">
+											<view>评分：
+												<u-rate disabled v-model="doctor.score" active-color="#ffd21e"
+													inactive-color="#eee" gutter="20"></u-rate>
+												<u-button class="margin-left" size="mini" type="primary"
+													@click="messageClick(doctor)"
+													v-if="$auth.hasRole('common')">留言</u-button>
+											</view>
+										</text>
+									</view>
+								</view>
+							</view>
+						</view>
 					</view>
-				</template>
-				<template #footer>
-					<van-button size="mini" type="primary" @click="messageClick(doctor)" v-if="$auth.hasRole('common')">留言</van-button>
-				</template>
-			</van-card>
-		</z-paging>
-		<van-dialog v-model="showMessage" title="留言" show-cancel-button @confirm="submitMessage">
-			<van-field label-align="center" v-model="messageForm.comment" label="内容" type="textarea" maxlength="50"
-				rows="2" autosize show-word-limit placeholder="请输入留言内容" />
-		</van-dialog>
+				</view>
+			</z-paging>
+		</view>
+		<u-modal v-model="showMessage" title="留言" show-cancel-button @confirm="submitMessage">
+			<view class="slot-content">
+				<u-field v-model="messageForm.comment" label="内容" placeholder="请输入留言内容" type="textarea">
+				</u-field>
+			</view>
+		</u-modal>
 	</view>
 </template>
 
@@ -76,7 +89,7 @@
 			// 提交评价
 			submitMessage() {
 				Api.addMessage(this.messageForm).then(res => {
-					this.$toast(res.msg);
+					this.$modal.showToast(res.msg)
 					this.$refs.paging.reload()
 				})
 			}
@@ -85,7 +98,6 @@
 </script>
 
 <style lang="scss">
-	/* #ifndef APP-NVUE */
 	page {
 		display: flex;
 		flex-direction: column;
@@ -95,67 +107,176 @@
 		height: auto;
 	}
 
-	view {
-		font-size: 14px;
-		line-height: inherit;
-	}
-
-	/* #endif */
-
-	.text {
-		text-align: center;
-		font-size: 26rpx;
-		margin-top: 10rpx;
-	}
-
-	.grid-item-box {
-		flex: 1;
-		/* #ifndef APP-NVUE */
+	.content {
 		display: flex;
-		/* #endif */
 		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		padding: 15px 0;
+		height: 100%;
 	}
 
-	.uni-margin-wrap {
-		width: 690rpx;
+	.me-head {
 		width: 100%;
-		;
+		height: 80upx;
+		position: fixed;
+		z-index: 999;
 	}
 
-	.swiper {
-		height: 300rpx;
-	}
+	.me-center {
+		flex: 1;
+		overflow-y: auto;
+		width: 100%;
 
-	.swiper-box {
-		height: 150px;
-	}
-
-	.swiper-item {
-		/* #ifndef APP-NVUE */
-		display: flex;
-		/* #endif */
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		color: #fff;
-		height: 300rpx;
-		line-height: 300rpx;
-	}
-
-	@media screen and (min-width: 500px) {
-		.uni-swiper-dot-box {
-			width: 400px;
-			/* #ifndef APP-NVUE */
-			margin: 0 auto;
-			/* #endif */
-			margin-top: 8px;
+		.pullScrollView {
+			display: flex;
+			flex-direction: column;
 		}
 
-		.image {
-			width: 100%;
+		.list-tab {
+			width: 93%;
+			margin: 20rpx auto auto auto;
+
+			.item-ul {
+				margin-bottom: 20upx;
+			}
+
+			.item-ul .item-li {
+				background-color: #ffffff;
+				border-radius: 15upx;
+				box-shadow: 0 0upx 6upx 0upx rgba(0, 0, 150, .2);
+			}
+
+			.item-top {
+				display: flex;
+				justify-content: space-between;
+				padding: 20rpx;
+				font-size: 28rpx;
+
+				.pay-type {
+					font-weight: bold;
+				}
+
+				.status-0 {
+					color: #ff5500;
+				}
+
+				.status-1 {
+					color: #ffaa00;
+				}
+
+				.status-2 {
+					color: #07BCAD;
+				}
+
+				.status-3 {
+					color: #4891d9;
+				}
+
+				.status-4 {
+					color: #07BCAD;
+				}
+
+				.status-5 {
+					color: #55557f;
+				}
+			}
+
+			.item-content {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				padding: 10upx 20upx;
+			}
+
+			.item-right {
+				flex: 1;
+				margin-left: 20upx;
+
+				.item-right-v1 {
+					width: 100%;
+					padding: 8rpx 0;
+
+					.item-title {
+						font-weight: bold;
+						display: -webkit-box;
+					}
+				}
+
+				.induce {
+					display: flex;
+					align-items: center;
+
+					.rate-text1 {
+						font-size: 26rpx;
+					}
+
+					.rate-text2 {
+						margin-left: 20rpx;
+						font-size: 26rpx;
+						color: #B9B9B9;
+					}
+				}
+
+				.item-right-v2 {
+					padding: 8rpx 0;
+					display: flex;
+					justify-content: space-between;
+					color: #a3a3a3;
+					font-size: 26upx;
+
+					.v2-fh {
+						color: #ff5500;
+						font-size: 22upx;
+					}
+
+					.v2-price {
+						color: #ff5500;
+						font-weight: bold;
+						font-size: 32upx;
+					}
+
+					.v2-num {
+						font-size: 25upx;
+					}
+				}
+			}
+
+			.item-btom {
+				display: flex;
+				justify-content: flex-end;
+				padding: 20rpx 10upx;
+				font-size: 28upx;
+
+				.item-btom-btn {
+					padding: 6upx 40upx;
+					border: 1px solid #d2d3d4;
+					border-radius: 40upx;
+					margin-right: 20upx;
+					align-items: center;
+				}
+
+				.pay {
+					background-color: #f486bc;
+					border: 1px solid #f486bc;
+					color: #ffffff;
+				}
+
+				.receive {
+					background-color: #ff5500;
+					border: 1px solid #ff5500;
+					color: #ffffff;
+				}
+
+				.evaluate {
+					background-color: #4891d9;
+					border: 1px solid #4891d9;
+					color: #ffffff;
+				}
+
+				.complete {
+					background-color: #00aa00;
+					border: 1px solid #00aa00;
+					color: #ffffff;
+				}
+			}
 		}
 	}
 </style>

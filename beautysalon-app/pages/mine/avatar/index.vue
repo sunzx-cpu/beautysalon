@@ -28,8 +28,8 @@
 				</view>
 			</view>
 			<view class='cropper-config'>
-				<van-button round type="primary" @click="getImage" style='margin-top: 30rpx;' block>选择头像</van-button>
-				<van-button round type="danger" @click="getImageInfo" style='margin-top: 30rpx;' block>提交</van-button>
+				<u-button type="primary" @click="getImage" style='margin-top: 30rpx;'>选择头像</u-button>
+				<u-button type="error" @click="getImageInfo" style='margin-top: 30rpx;'>提交</u-button>
 			</view>
 			<canvas canvas-id="myCanvas" :style="'position:absolute;border: 1px solid red; width:'+imageW+'px;height:'+imageH+'px;top:-9999px;left:-9999px;'"></canvas>
 		</view>

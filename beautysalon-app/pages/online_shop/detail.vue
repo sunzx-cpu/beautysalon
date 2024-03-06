@@ -1,23 +1,27 @@
 <template>
 	<view>
-		<van-swipe :autoplay="3000" :height="300">
-			<van-swipe-item>
-				<img v-lazy="project.image" style="width: 100%;height: 300px;" />
-			</van-swipe-item>
-		</van-swipe>
+		<u-image width="100%" height="400px" :src="project.image"></u-image>
 		<view>
 			<uni-card margin="0">
 				<view style="font-size: 16px;font-weight: bold;color: #000;">{{project.name}}</view>
 				<view style="font-size: 14px;margin-top: 10px;">{{project.descript}}</view>
 				<view style="font-size: 20px;color: red;margin-top: 10px;">￥{{project.price}}</view>
-				<u-parse :content="project.detail"></u-parse>
+				<u-parse :html="project.detail"></u-parse>
 			</uni-card>
 		</view>
-		<van-goods-action>
-			<van-goods-action-icon icon="cart-o" text="购物车" :badge="cartNums" @click="toCartList" />
-			<van-goods-action-button type="warning" text="加入购物车" @click="addCart" />
-			<van-goods-action-button type="danger" text="立即购买" @click="buySubmit" />
-		</van-goods-action>
+		<view class="navigation">
+			<view class="left">
+				<view class="item car" @click="toCartList">
+					<u-badge class="car-num" :count="cartNums" type="error" :offset="[-3, -6]"></u-badge>
+					<u-icon name="shopping-cart" :size="40" :color="$u.color['contentColor']"></u-icon>
+					<view class="text u-line-1">购物车</view>
+				</view>
+			</view>
+			<view class="right">
+				<view class="cart btn u-line-1" @click="addCart">加入购物车</view>
+				<view class="buy btn u-line-1" @click="buySubmit">立即购买</view>
+			</view>
+		</view>
 		<cc-payDialog :money="project.price" :show="payVisible" @cancel="cancelPayHandle" @success="successPayHandle"
 			:balance="user.balance"></cc-payDialog>
 	</view>
@@ -57,7 +61,7 @@
 					goodsId: this.project.id,
 					cartNum: 1
 				}).then(res => {
-					this.$toast(res.msg);
+					this.$modal.showToast(res.msg)
 					this.getCartList()
 				})
 			},
@@ -72,15 +76,13 @@
 			},
 			successPayHandle: function() {
 				this.cancelPayHandle()
-				this.$dialog.confirm({
-					title: '是否确认支付',
-				}).then(() => {
+				this.$modal.confirm('是否确认支付').then(() => {
 					let orderForm = [{
 						projectId: this.project.id,
 						totalPrice: this.project.price,
 					}]
 					Api.createOrder(orderForm, this.project.price).then(res => {
-						this.$toast(res.msg);
+						this.$modal.showToast(res.msg)
 						this.getUser()
 					})
 				})
@@ -97,6 +99,63 @@
 	}
 </script>
 
-<style>
+<style lang="scss">
+	page {
+		background-color: #fff;
+	}
 
+	.navigation {
+		width: 100%;
+		position: fixed;
+		bottom: 0;
+		bottom: constant(safe-area-inset-bottom);
+		bottom: env(safe-area-inset-bottom);
+		display: flex;
+		margin-top: 100rpx;
+		border: solid 2rpx #f2f2f2;
+		background-color: #ffffff;
+		padding: 16rpx 0;
+
+		.left {
+			display: flex;
+			font-size: 20rpx;
+
+			.item {
+				margin: 0 30rpx;
+
+				&.car {
+					text-align: center;
+					position: relative;
+
+					.car-num {
+						position: absolute;
+						top: -10rpx;
+						right: -10rpx;
+					}
+				}
+			}
+		}
+
+		.right {
+			display: flex;
+			font-size: 28rpx;
+			align-items: center;
+
+			.btn {
+				line-height: 66rpx;
+				padding: 0 80rpx;
+				border-radius: 36rpx;
+				color: #ffffff;
+			}
+
+			.cart {
+				background-color: #ed3f14;
+				margin-right: 30rpx;
+			}
+
+			.buy {
+				background-color: #ff7900;
+			}
+		}
+	}
 </style>

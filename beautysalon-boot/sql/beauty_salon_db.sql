@@ -11,7 +11,7 @@
  Target Server Version : 80100 (8.1.0)
  File Encoding         : 65001
 
- Date: 05/03/2024 22:33:14
+ Date: 06/03/2024 22:35:57
 */
 
 SET NAMES utf8mb4;
@@ -39,7 +39,7 @@ CREATE TABLE `bs_appraise`  (
   `remark` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   `doctor_id` bigint NOT NULL DEFAULT 0 COMMENT '医师id',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '评价表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '评价表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bs_appraise
@@ -48,6 +48,9 @@ INSERT INTO `bs_appraise` VALUES (1, '0', NULL, 2, 4, 3, 4, '特别好', NULL, '
 INSERT INTO `bs_appraise` VALUES (2, '0', NULL, 2, 7, 6, 5, '好好好好', NULL, '18888888888', '2024-03-05 14:55:09', '18888888888', '2024-03-05 14:55:09', '0', NULL, 6);
 INSERT INTO `bs_appraise` VALUES (3, '2', NULL, 2, NULL, NULL, 0, '服务很好', NULL, '18888888888', '2024-03-05 15:38:52', '18888888888', '2024-03-05 15:38:52', '0', NULL, 3);
 INSERT INTO `bs_appraise` VALUES (4, '2', 3, 3, NULL, NULL, 0, '谢谢', NULL, 'doctor1', '2024-03-05 17:41:05', 'doctor1', '2024-03-05 17:41:05', '0', NULL, 3);
+INSERT INTO `bs_appraise` VALUES (5, '0', NULL, 2, 3, 3, 5, '很好', NULL, '18888888888', '2024-03-06 22:29:35', '18888888888', '2024-03-06 22:29:35', '0', NULL, 3);
+INSERT INTO `bs_appraise` VALUES (6, '2', NULL, 2, NULL, NULL, 0, '哈哈姐姐家', NULL, '18888888888', '2024-03-06 22:30:07', '18888888888', '2024-03-06 22:30:07', '0', NULL, 6);
+INSERT INTO `bs_appraise` VALUES (7, '2', 3, 3, NULL, NULL, 0, '123', NULL, 'doctor1', '2024-03-06 22:31:51', 'doctor1', '2024-03-06 22:31:51', '0', NULL, 3);
 
 -- ----------------------------
 -- Table structure for bs_cart
@@ -66,13 +69,18 @@ CREATE TABLE `bs_cart`  (
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
   `remark` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '购物车表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '购物车表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bs_cart
 -- ----------------------------
 INSERT INTO `bs_cart` VALUES (1, 2, 26, 1, '0', '18888888888', '2024-03-05 21:20:21', '18888888888', '2024-03-05 22:15:57', '2', NULL);
 INSERT INTO `bs_cart` VALUES (2, 2, 27, 1, '0', '18888888888', '2024-03-05 21:22:27', '18888888888', '2024-03-05 22:15:57', '2', NULL);
+INSERT INTO `bs_cart` VALUES (3, 2, 27, 1, '0', '18888888888', '2024-03-06 18:51:13', '18888888888', '2024-03-06 18:51:13', '0', NULL);
+INSERT INTO `bs_cart` VALUES (4, 2, 27, 1, '0', '18888888888', '2024-03-06 18:51:47', '18888888888', '2024-03-06 18:51:47', '0', NULL);
+INSERT INTO `bs_cart` VALUES (5, 2, 27, 1, '0', '18888888888', '2024-03-06 18:51:49', '18888888888', '2024-03-06 18:51:49', '0', NULL);
+INSERT INTO `bs_cart` VALUES (6, 2, 27, 1, '0', '18888888888', '2024-03-06 18:55:07', '18888888888', '2024-03-06 18:55:07', '0', NULL);
+INSERT INTO `bs_cart` VALUES (7, 2, 26, 1, '0', '18888888888', '2024-03-06 22:30:24', '18888888888', '2024-03-06 22:30:24', '0', NULL);
 
 -- ----------------------------
 -- Table structure for bs_category
@@ -142,17 +150,17 @@ CREATE TABLE `bs_order`  (
   `doctor_id` bigint NOT NULL DEFAULT 0 COMMENT '医师id',
   `is_evaluate` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '是否评价 0-否 1-是',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '订单表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '订单表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bs_order
 -- ----------------------------
 INSERT INTO `bs_order` VALUES (1, 2, 3, '0', '1764568029977169915', '3', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 15:56:59', '18888888888', '2024-03-04 17:46:14', '0', NULL, 1, '2024-03-03', '09:00', '10:00', 3, '0');
 INSERT INTO `bs_order` VALUES (2, 2, 3, '0', '1764568029977169916', '3', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 15:59:32', '18888888888', '2024-03-04 17:47:04', '0', NULL, 2, '2024-03-03', '10:00', '11:00', 3, '0');
-INSERT INTO `bs_order` VALUES (3, 2, 3, '0', '1764568029977169917', '2', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:03:01', 'doctor1', '2024-03-04 18:08:34', '0', NULL, 3, '2024-03-03', '11:00', '12:00', 3, '0');
+INSERT INTO `bs_order` VALUES (3, 2, 3, '0', '1764568029977169917', '2', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:03:01', '18888888888', '2024-03-06 22:29:35', '0', NULL, 3, '2024-03-03', '11:00', '12:00', 3, '1');
 INSERT INTO `bs_order` VALUES (4, 2, 3, '0', '1764568029977169918', '2', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:04:45', '18888888888', '2024-03-05 00:58:26', '0', NULL, 4, '2024-03-03', '12:00', '13:00', 3, '1');
-INSERT INTO `bs_order` VALUES (5, 2, 3, '0', '1764568029977169919', '0', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:04:50', '18888888888', '2024-03-04 16:04:50', '0', NULL, 6, '2024-03-03', '13:00', '14:00', 3, '0');
-INSERT INTO `bs_order` VALUES (6, 2, 3, '0', '1764568029977169920', '0', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:26:17', '18888888888', '2024-03-04 16:26:17', '0', NULL, 7, '2024-03-03', '14:00', '15:00', 3, '0');
+INSERT INTO `bs_order` VALUES (5, 2, 3, '0', '1764568029977169919', '1', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:04:50', '18888888888', '2024-03-04 16:04:50', '0', NULL, 6, '2024-03-03', '13:00', '14:00', 3, '0');
+INSERT INTO `bs_order` VALUES (6, 2, 3, '0', '1764568029977169920', '1', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-04 16:26:17', '18888888888', '2024-03-04 16:26:17', '0', NULL, 7, '2024-03-03', '14:00', '15:00', 3, '0');
 INSERT INTO `bs_order` VALUES (7, 2, 6, '0', '1764905280154177536', '2', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-05 14:46:24', '18888888888', '2024-03-05 14:55:09', '0', NULL, 10, '2024-03-03', '09:00', '10:00', 6, '1');
 INSERT INTO `bs_order` VALUES (8, 2, 26, '1', '1765002413108637696', '1', 1, 360.00, NULL, NULL, NULL, '18888888888', '2024-03-05 21:12:22', '18888888888', '2024-03-05 21:12:22', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
 INSERT INTO `bs_order` VALUES (9, 2, 25, '1', '1765015995246571520', '1', 1, 68.00, NULL, NULL, NULL, '18888888888', '2024-03-05 22:06:20', '18888888888', '2024-03-05 22:06:20', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
@@ -161,6 +169,10 @@ INSERT INTO `bs_order` VALUES (11, 2, 27, '1', '1765016842760220672', '1', 1, 16
 INSERT INTO `bs_order` VALUES (12, 2, 26, '1', '1765016842785386496', '1', 1, 360.00, NULL, NULL, NULL, '18888888888', '2024-03-05 22:09:42', '18888888888', '2024-03-05 22:09:42', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
 INSERT INTO `bs_order` VALUES (15, 2, 27, '1', '1765018415255072768', '1', 1, 169.00, NULL, NULL, NULL, '18888888888', '2024-03-05 22:15:57', '18888888888', '2024-03-05 22:15:57', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
 INSERT INTO `bs_order` VALUES (16, 2, 26, '1', '1765018415464787968', '1', 1, 360.00, NULL, NULL, NULL, '18888888888', '2024-03-05 22:15:57', '18888888888', '2024-03-05 22:15:57', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
+INSERT INTO `bs_order` VALUES (17, 2, 3, '0', '1765380616159563776', '1', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-06 22:15:13', '18888888888', '2024-03-06 22:15:13', '0', NULL, 8, '2024-03-03', '15:00', '16:00', 3, '0');
+INSERT INTO `bs_order` VALUES (19, 2, 25, '1', '1765382283621937152', '1', 1, 68.00, NULL, NULL, NULL, '18888888888', '2024-03-06 22:21:50', '18888888888', '2024-03-06 22:21:50', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
+INSERT INTO `bs_order` VALUES (20, 2, 3, '0', '1765384045250588672', '1', 0, 388.00, NULL, NULL, NULL, '18888888888', '2024-03-06 22:28:50', '18888888888', '2024-03-06 22:28:50', '0', NULL, 9, '2024-03-03', '16:00', '17:00', 3, '0');
+INSERT INTO `bs_order` VALUES (21, 2, 26, '1', '1765384472713080832', '1', 1, 360.00, NULL, NULL, NULL, '18888888888', '2024-03-06 22:30:32', '18888888888', '2024-03-06 22:30:32', '0', NULL, NULL, NULL, NULL, NULL, 0, '0');
 
 -- ----------------------------
 -- Table structure for bs_project
@@ -235,7 +247,7 @@ CREATE TABLE `bs_schedule`  (
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
   `remark` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '排班表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '排班表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of bs_schedule
@@ -247,11 +259,13 @@ INSERT INTO `bs_schedule` VALUES (4, 3, '2024-03-03', '12:00', '13:00', 1, 'admi
 INSERT INTO `bs_schedule` VALUES (5, 3, '2024-03-04', '09:00', '10:00', 0, 'admin', '2024-03-03 15:53:01', 'admin', '2024-03-03 15:53:01', '0', NULL);
 INSERT INTO `bs_schedule` VALUES (6, 3, '2024-03-03', '13:00', '14:00', 1, 'admin', '2024-03-03 17:00:50', '18888888888', '2024-03-04 16:04:50', '0', NULL);
 INSERT INTO `bs_schedule` VALUES (7, 3, '2024-03-03', '14:00', '15:00', 1, 'admin', '2024-03-03 17:00:59', '18888888888', '2024-03-04 16:26:16', '0', NULL);
-INSERT INTO `bs_schedule` VALUES (8, 3, '2024-03-03', '15:00', '16:00', 0, 'admin', '2024-03-03 17:01:10', '18888888888', '2024-03-03 18:09:56', '0', NULL);
-INSERT INTO `bs_schedule` VALUES (9, 3, '2024-03-03', '16:00', '17:00', 0, 'admin', '2024-03-03 17:01:19', 'admin', '2024-03-03 17:01:19', '0', NULL);
+INSERT INTO `bs_schedule` VALUES (8, 3, '2024-03-03', '15:00', '16:00', 1, 'admin', '2024-03-03 17:01:10', '18888888888', '2024-03-06 22:15:11', '0', NULL);
+INSERT INTO `bs_schedule` VALUES (9, 3, '2024-03-03', '16:00', '17:00', 1, 'admin', '2024-03-03 17:01:19', '18888888888', '2024-03-06 22:28:50', '0', NULL);
 INSERT INTO `bs_schedule` VALUES (10, 6, '2024-03-03', '09:00', '10:00', 1, 'admin', '2024-03-05 12:53:10', '18888888888', '2024-03-05 14:46:22', '0', NULL);
 INSERT INTO `bs_schedule` VALUES (11, 6, '2024-03-03', '10:00', '11:00', 0, 'admin', '2024-03-05 12:54:38', 'admin', '2024-03-05 12:54:38', '0', NULL);
 INSERT INTO `bs_schedule` VALUES (12, 6, '2024-03-03', '11:00', '12:00', 0, 'admin', '2024-03-05 12:54:46', 'admin', '2024-03-05 12:54:46', '0', NULL);
+INSERT INTO `bs_schedule` VALUES (13, 3, '2024-03-06', '09:00', '10:00', 0, 'admin', '2024-03-06 10:40:00', 'admin', '2024-03-06 10:40:00', '0', NULL);
+INSERT INTO `bs_schedule` VALUES (14, 3, '2024-03-03', '17:00', '18:00', 0, 'admin', '2024-03-03 17:01:19', 'admin', '2024-03-03 17:01:19', '0', NULL);
 
 -- ----------------------------
 -- Table structure for gen_table
@@ -671,7 +685,7 @@ CREATE TABLE `sys_logininfor`  (
   PRIMARY KEY (`info_id`) USING BTREE,
   INDEX `idx_sys_logininfor_s`(`status` ASC) USING BTREE,
   INDEX `idx_sys_logininfor_lt`(`login_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 263 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 314 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -839,6 +853,57 @@ INSERT INTO `sys_logininfor` VALUES (259, '18888888888', '127.0.0.1', '内网IP'
 INSERT INTO `sys_logininfor` VALUES (260, '18888888888', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-03-05 22:05:41');
 INSERT INTO `sys_logininfor` VALUES (261, '18888888888', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-03-05 22:16:25');
 INSERT INTO `sys_logininfor` VALUES (262, '18888888888', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-03-05 22:18:31');
+INSERT INTO `sys_logininfor` VALUES (263, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '0', '退出成功', '2024-03-06 10:38:52');
+INSERT INTO `sys_logininfor` VALUES (264, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '0', '登录成功', '2024-03-06 10:39:39');
+INSERT INTO `sys_logininfor` VALUES (265, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 11:47:38');
+INSERT INTO `sys_logininfor` VALUES (266, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 12:08:48');
+INSERT INTO `sys_logininfor` VALUES (267, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 12:19:11');
+INSERT INTO `sys_logininfor` VALUES (268, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 12:20:40');
+INSERT INTO `sys_logininfor` VALUES (269, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 12:26:03');
+INSERT INTO `sys_logininfor` VALUES (270, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 12:32:19');
+INSERT INTO `sys_logininfor` VALUES (271, '18888888888', '192.168.0.105', '内网IP', 'Chrome 9', 'Windows 8', '0', '登录成功', '2024-03-06 12:35:34');
+INSERT INTO `sys_logininfor` VALUES (272, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 12:43:34');
+INSERT INTO `sys_logininfor` VALUES (273, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 13:14:13');
+INSERT INTO `sys_logininfor` VALUES (274, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 13:16:07');
+INSERT INTO `sys_logininfor` VALUES (275, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 13:23:43');
+INSERT INTO `sys_logininfor` VALUES (276, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 13:26:41');
+INSERT INTO `sys_logininfor` VALUES (277, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 13:28:19');
+INSERT INTO `sys_logininfor` VALUES (278, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 13:30:46');
+INSERT INTO `sys_logininfor` VALUES (279, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 15:07:26');
+INSERT INTO `sys_logininfor` VALUES (280, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 17:52:14');
+INSERT INTO `sys_logininfor` VALUES (281, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 17:53:54');
+INSERT INTO `sys_logininfor` VALUES (282, '18888888888', '192.168.0.105', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-03-06 18:02:27');
+INSERT INTO `sys_logininfor` VALUES (283, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 18:40:38');
+INSERT INTO `sys_logininfor` VALUES (284, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 18:40:46');
+INSERT INTO `sys_logininfor` VALUES (285, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 18:44:24');
+INSERT INTO `sys_logininfor` VALUES (286, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 18:44:41');
+INSERT INTO `sys_logininfor` VALUES (287, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 20:53:30');
+INSERT INTO `sys_logininfor` VALUES (288, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 20:56:12');
+INSERT INTO `sys_logininfor` VALUES (289, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 21:17:20');
+INSERT INTO `sys_logininfor` VALUES (290, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 21:27:52');
+INSERT INTO `sys_logininfor` VALUES (291, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 21:36:48');
+INSERT INTO `sys_logininfor` VALUES (292, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 21:41:27');
+INSERT INTO `sys_logininfor` VALUES (293, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 21:51:47');
+INSERT INTO `sys_logininfor` VALUES (294, '18888888888', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-03-06 21:55:16');
+INSERT INTO `sys_logininfor` VALUES (295, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:00:13');
+INSERT INTO `sys_logininfor` VALUES (296, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:02:11');
+INSERT INTO `sys_logininfor` VALUES (297, '18888888888', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-03-06 22:03:26');
+INSERT INTO `sys_logininfor` VALUES (298, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:12:22');
+INSERT INTO `sys_logininfor` VALUES (299, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:13:10');
+INSERT INTO `sys_logininfor` VALUES (300, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '退出成功', '2024-03-06 22:13:45');
+INSERT INTO `sys_logininfor` VALUES (301, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:14:07');
+INSERT INTO `sys_logininfor` VALUES (302, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '退出成功', '2024-03-06 22:14:18');
+INSERT INTO `sys_logininfor` VALUES (303, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:14:50');
+INSERT INTO `sys_logininfor` VALUES (304, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:18:21');
+INSERT INTO `sys_logininfor` VALUES (305, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:20:16');
+INSERT INTO `sys_logininfor` VALUES (306, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:21:11');
+INSERT INTO `sys_logininfor` VALUES (307, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:26:34');
+INSERT INTO `sys_logininfor` VALUES (308, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:28:30');
+INSERT INTO `sys_logininfor` VALUES (309, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '退出成功', '2024-03-06 22:31:03');
+INSERT INTO `sys_logininfor` VALUES (310, 'doctor1', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:31:14');
+INSERT INTO `sys_logininfor` VALUES (311, 'doctor1', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '退出成功', '2024-03-06 22:31:58');
+INSERT INTO `sys_logininfor` VALUES (312, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:32:26');
+INSERT INTO `sys_logininfor` VALUES (313, '18888888888', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-03-06 22:34:09');
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -976,19 +1041,13 @@ INSERT INTO `sys_menu` VALUES (2060, '订单新增', 2058, 2, '#', '', NULL, 1, 
 INSERT INTO `sys_menu` VALUES (2061, '订单修改', 2058, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:order:edit', '#', 'admin', '2024-02-29 18:36:32', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2062, '订单删除', 2058, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:order:remove', '#', 'admin', '2024-02-29 18:36:32', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2063, '订单导出', 2058, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:order:export', '#', 'admin', '2024-02-29 18:36:32', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (2064, '订单详情', 2002, 1, 'info', 'bs/info/index', NULL, 1, 0, 'C', '0', '0', 'bs:info:list', '#', 'admin', '2024-02-29 18:36:39', '', NULL, '订单详情菜单');
-INSERT INTO `sys_menu` VALUES (2065, '订单详情查询', 2064, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:info:query', '#', 'admin', '2024-02-29 18:36:39', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (2066, '订单详情新增', 2064, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:info:add', '#', 'admin', '2024-02-29 18:36:39', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (2067, '订单详情修改', 2064, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:info:edit', '#', 'admin', '2024-02-29 18:36:39', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (2068, '订单详情删除', 2064, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:info:remove', '#', 'admin', '2024-02-29 18:36:39', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (2069, '订单详情导出', 2064, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:info:export', '#', 'admin', '2024-02-29 18:36:39', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2070, '分类', 2001, 1, 'category', 'bs/category/index', NULL, 1, 0, 'C', '0', '0', 'bs:category:list', '#', 'admin', '2024-02-29 18:36:46', '', NULL, '分类菜单');
 INSERT INTO `sys_menu` VALUES (2071, '分类查询', 2070, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:category:query', '#', 'admin', '2024-02-29 18:36:46', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2072, '分类新增', 2070, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:category:add', '#', 'admin', '2024-02-29 18:36:46', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2073, '分类修改', 2070, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:category:edit', '#', 'admin', '2024-02-29 18:36:46', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2074, '分类删除', 2070, 4, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:category:remove', '#', 'admin', '2024-02-29 18:36:46', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2075, '分类导出', 2070, 5, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:category:export', '#', 'admin', '2024-02-29 18:36:46', '', NULL, '');
-INSERT INTO `sys_menu` VALUES (2076, '购物车', 2002, 1, 'cart', 'bs/cart/index', NULL, 1, 0, 'C', '0', '0', 'bs:cart:list', '#', 'admin', '2024-02-29 18:36:53', '', NULL, '购物车菜单');
+INSERT INTO `sys_menu` VALUES (2076, '购物车', 2002, 1, 'cart', 'bs/cart/index', NULL, 1, 0, 'C', '1', '1', 'bs:cart:list', '#', 'admin', '2024-02-29 18:36:53', 'admin', '2024-03-06 10:33:34', '购物车菜单');
 INSERT INTO `sys_menu` VALUES (2077, '购物车查询', 2076, 1, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:cart:query', '#', 'admin', '2024-02-29 18:36:53', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2078, '购物车新增', 2076, 2, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:cart:add', '#', 'admin', '2024-02-29 18:36:53', '', NULL, '');
 INSERT INTO `sys_menu` VALUES (2079, '购物车修改', 2076, 3, '#', '', NULL, 1, 0, 'F', '0', '0', 'bs:cart:edit', '#', 'admin', '2024-02-29 18:36:53', '', NULL, '');
@@ -1051,7 +1110,7 @@ CREATE TABLE `sys_oper_log`  (
   INDEX `idx_sys_oper_log_bt`(`business_type` ASC) USING BTREE,
   INDEX `idx_sys_oper_log_s`(`status` ASC) USING BTREE,
   INDEX `idx_sys_oper_log_ot`(`oper_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 376 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 384 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -1235,6 +1294,14 @@ INSERT INTO `sys_oper_log` VALUES (372, '项目', 1, 'com.beautysalon.bs.control
 INSERT INTO `sys_oper_log` VALUES (373, '项目', 1, 'com.beautysalon.bs.controller.BsProjectController.add()', 'POST', 1, 'admin', NULL, '/bs/project', '127.0.0.1', '内网IP', '{\"categoryId\":10,\"createBy\":\"admin\",\"createTime\":\"2024-03-05 19:52:41\",\"descript\":\"净彻排浊，一支双效。蕴含强吸附力“磁性粘土”，深入肌肤里层清洁\",\"detail\":\"<p><span style=\\\"color: rgb(102, 102, 102);\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/157872703368098537660228_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/262374670679499519302107_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/154228210219755508251087_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/943670790641913480634055_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/188665822011816708706769_x.jpg\\\"></span></p>\",\"image\":\"/profile/upload/2024/03/05/66awV33vGdNB2f6LBvJofQ_20240305195236A001.jpg\",\"name\":\"雅诗兰黛(Estee Lauder)红石榴洗面奶125ml 鲜亮焕采泡沫洁面乳 延缓氧化 卸妆洁面二合一\",\"params\":{},\"price\":360,\"type\":\"1\",\"updateBy\":\"admin\",\"updateTime\":\"2024-03-05 19:52:41\"}', NULL, 1, '\r\n### Error updating database.  Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column \'name\' at row 1\r\n### The error may exist in com/beautysalon/bs/mapper/BsProjectMapper.java (best guess)\r\n### The error may involve com.beautysalon.bs.mapper.BsProjectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO bs_project  ( type, name, image, descript, detail, category_id, price,    create_by, create_time, update_by, update_time )  VALUES  ( ?, ?, ?, ?, ?, ?, ?,    ?, ?, ?, ? )\r\n### Cause: com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column \'name\' at row 1\n; Data truncation: Data too long for column \'name\' at row 1; nested exception is com.mysql.cj.jdbc.exceptions.MysqlDataTruncation: Data truncation: Data too long for column \'name\' at row 1', '2024-03-05 19:52:41', 98);
 INSERT INTO `sys_oper_log` VALUES (374, '项目', 1, 'com.beautysalon.bs.controller.BsProjectController.add()', 'POST', 1, 'admin', NULL, '/bs/project', '127.0.0.1', '内网IP', '{\"categoryId\":10,\"createBy\":\"admin\",\"createTime\":\"2024-03-05 19:52:57\",\"descript\":\"净彻排浊，一支双效。蕴含强吸附力“磁性粘土”，深入肌肤里层清洁\",\"detail\":\"<p><span style=\\\"color: rgb(102, 102, 102);\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/157872703368098537660228_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/262374670679499519302107_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/154228210219755508251087_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/943670790641913480634055_x.jpg\\\"><img src=\\\"https://image.suning.cn/uimg/sop/commodity/188665822011816708706769_x.jpg\\\"></span></p>\",\"id\":26,\"image\":\"/profile/upload/2024/03/05/66awV33vGdNB2f6LBvJofQ_20240305195236A001.jpg\",\"name\":\"雅诗兰黛(Estee Lauder)红石榴洗面奶125ml 鲜亮焕采泡沫洁面乳 延缓氧化 卸妆洁面二合一\",\"params\":{},\"price\":360,\"type\":\"1\",\"updateBy\":\"admin\",\"updateTime\":\"2024-03-05 19:52:57\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-05 19:52:57', 11);
 INSERT INTO `sys_oper_log` VALUES (375, '项目', 1, 'com.beautysalon.bs.controller.BsProjectController.add()', 'POST', 1, 'admin', NULL, '/bs/project', '127.0.0.1', '内网IP', '{\"categoryId\":9,\"createBy\":\"admin\",\"createTime\":\"2024-03-05 19:54:25\",\"descript\":\"面膜内含有亚马逊白泥、翠叶芦荟萃取等肌肤净致成分，能够有效帮助肌肤净化毛孔，深层清洁肌肤\",\"detail\":\"<p><span style=\\\"color: rgb(102, 102, 102);\\\"><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/e3kIep1UuO0fj-RS4S9XRA.jpg\\\"><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/Ve9uDV7uEZQOXiwRy5MQhA.jpg\\\"><img src=\\\"https://uimgproxy.suning.cn/uimg1/sop/commodity/6ip_0WdRfATeIqWme_YOwg.jpg\\\"></span></p>\",\"id\":27,\"image\":\"/profile/upload/2024/03/05/Tamy0ztuyJ1706836478228_20240305195420A002.png\",\"name\":\"Kiehl’s 科颜氏亚马逊白泥净肤净致面膜 125ml/罐 提亮肤色 清洁面膜\",\"params\":{},\"price\":169,\"type\":\"1\",\"updateBy\":\"admin\",\"updateTime\":\"2024-03-05 19:54:25\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-05 19:54:25', 6);
+INSERT INTO `sys_oper_log` VALUES (376, '菜单管理', 3, 'com.beautysalon.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', NULL, '/system/menu/2065', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:07', 27);
+INSERT INTO `sys_oper_log` VALUES (377, '菜单管理', 3, 'com.beautysalon.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', NULL, '/system/menu/2066', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:08', 10);
+INSERT INTO `sys_oper_log` VALUES (378, '菜单管理', 3, 'com.beautysalon.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', NULL, '/system/menu/2067', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:09', 10);
+INSERT INTO `sys_oper_log` VALUES (379, '菜单管理', 3, 'com.beautysalon.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', NULL, '/system/menu/2068', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:10', 9);
+INSERT INTO `sys_oper_log` VALUES (380, '菜单管理', 3, 'com.beautysalon.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', NULL, '/system/menu/2069', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:12', 12);
+INSERT INTO `sys_oper_log` VALUES (381, '菜单管理', 3, 'com.beautysalon.web.controller.system.SysMenuController.remove()', 'DELETE', 1, 'admin', NULL, '/system/menu/2064', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:13', 9);
+INSERT INTO `sys_oper_log` VALUES (382, '菜单管理', 2, 'com.beautysalon.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', NULL, '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"bs/cart/index\",\"createTime\":\"2024-02-29 18:36:53\",\"icon\":\"#\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2076,\"menuName\":\"购物车\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2002,\"path\":\"cart\",\"perms\":\"bs:cart:list\",\"status\":\"1\",\"updateBy\":\"admin\",\"visible\":\"1\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:33:34', 30);
+INSERT INTO `sys_oper_log` VALUES (383, '排班', 1, 'com.beautysalon.bs.controller.BsScheduleController.add()', 'POST', 1, 'admin', NULL, '/bs/schedule', '127.0.0.1', '内网IP', '{\"createBy\":\"admin\",\"createTime\":\"2024-03-06 10:39:59\",\"endTime\":\"10:00\",\"id\":13,\"params\":{},\"projectId\":3,\"startTime\":\"09:00\",\"updateBy\":\"admin\",\"updateTime\":\"2024-03-06 10:39:59\",\"workDate\":\"2024-03-06\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-03-06 10:39:59', 34);
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -1440,9 +1507,9 @@ CREATE TABLE `sys_user`  (
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 103, 'admin', '超级管理员', '00', '30ENG@163.com', '15888888888', '1', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2024-03-05 18:09:08', 'admin', '2024-01-08 23:45:26', '', '2024-03-05 18:09:07', '管理员', 0.00, NULL, NULL, NULL);
-INSERT INTO `sys_user` VALUES (2, NULL, '18888888888', '张三', '00', '1074237988@qq.com', '18888888888', '0', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$TletiAanvPAkeyWOkcI0A.coR4WmymLaZAgmJF8eIfxsSJvOwo2vm', '0', '0', '127.0.0.1', '2024-03-05 22:18:31', '', '2024-01-13 21:59:07', 'admin', '2024-03-05 22:18:31', NULL, 96506.00, 26, '1', '皮肤瘙痒、长红斑、丘疹');
-INSERT INTO `sys_user` VALUES (3, NULL, 'doctor1', '美白医师', '00', '', '', '0', '/profile/avatar/2024/03/05/1709572050054_20240305010730A001.png', '$2a$10$GJR.vzRg65mEpvy.s4XYWOTozoMfau8IWs8NbBWFsSmg.3nIDEsv.', '0', '0', '127.0.0.1', '2024-03-05 17:35:05', 'admin', '2024-03-03 11:40:54', 'admin', '2024-03-05 17:35:05', '亚太地区面部整形美容美白外科学会会员，根据多年的不断研究，2006-2009年在东莞市大学临川医学院学习，在精细五官整形、微创注射、自体脂肪注射美容等积累了丰富的经验，为患者提供优质的美容服务，具有***的正畸技术和服务理念， 擅长:眼部面部轮廓胸部，其自然逼真的效果受到患者的高度好评，编写了5篇论文，赢得了爱美人士的肯定和好评', 0.00, NULL, NULL, NULL);
+INSERT INTO `sys_user` VALUES (1, 103, 'admin', '超级管理员', '00', '30ENG@163.com', '15888888888', '1', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2024-03-06 10:39:40', 'admin', '2024-01-08 23:45:26', '', '2024-03-06 10:39:39', '管理员', 0.00, NULL, NULL, NULL);
+INSERT INTO `sys_user` VALUES (2, NULL, '18888888888', '张三', '00', '1074237988@qq.com', '18888888888', '0', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$TletiAanvPAkeyWOkcI0A.coR4WmymLaZAgmJF8eIfxsSJvOwo2vm', '0', '0', '192.168.0.106', '2024-03-06 22:34:10', '', '2024-01-13 21:59:07', 'admin', '2024-03-06 22:34:09', NULL, 95302.00, 26, '1', '皮肤瘙痒、长红斑、丘疹');
+INSERT INTO `sys_user` VALUES (3, NULL, 'doctor1', '美白医师', '00', '', '', '0', '/profile/avatar/2024/03/05/1709572050054_20240305010730A001.png', '$2a$10$GJR.vzRg65mEpvy.s4XYWOTozoMfau8IWs8NbBWFsSmg.3nIDEsv.', '0', '0', '192.168.0.106', '2024-03-06 22:31:15', 'admin', '2024-03-03 11:40:54', 'admin', '2024-03-06 22:31:14', '亚太地区面部整形美容美白外科学会会员，根据多年的不断研究，2006-2009年在东莞市大学临川医学院学习，在精细五官整形、微创注射、自体脂肪注射美容等积累了丰富的经验，为患者提供优质的美容服务，具有***的正畸技术和服务理念， 擅长:眼部面部轮廓胸部，其自然逼真的效果受到患者的高度好评，编写了5篇论文，赢得了爱美人士的肯定和好评', 0.00, NULL, NULL, NULL);
 INSERT INTO `sys_user` VALUES (4, NULL, 'doctor2', '美白医师', '00', '', '', '0', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$ZPBbQB2ryAQVfhEDjKEAA.uiuRHdedFdhbL7QHx3yJ.Ank0QvaWd.', '0', '0', '127.0.0.1', '2024-03-04 17:32:49', 'admin', '2024-03-03 11:43:30', 'admin', '2024-03-05 12:10:08', '国际整形美容美白协会中国分会会员，整形外科大韩美容学会正式会员，师从于整形外科医生宋儒耀教授，根据求美者的整体条件来进行美学设计，多次受邀参加中韩整形技术研讨会，为人务实低调、崇尚医德，起到养颜美容的效果，并多次以中方主讲嘉宾的身份受邀参与国际性医学美容研讨会，中医药科技发展计划项目1项，主持及参与专著编写、市科研课题多项', 0.00, NULL, NULL, NULL);
 INSERT INTO `sys_user` VALUES (5, NULL, 'doctor3', '医师3', '00', '', '', '0', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$ZPBbQB2ryAQVfhEDjKEAA.uiuRHdedFdhbL7QHx3yJ.Ank0QvaWd.', '0', '0', '', NULL, 'admin', '2024-03-03 11:43:30', 'admin', '2024-03-03 12:22:48', '亚太地区面部整形美容外科学会会员，根据多年的不断研究，2006-2009年在东莞市大学临川医学院学习，在精细五官整形、微创注射、自体脂肪注射美容等积累了丰富的经验，为患者提供优质的美容服务，具有***的正畸技术和服务理念， 擅长:眼部面部轮廓胸部，其自然逼真的效果受到患者的高度好评，编写了5篇论文，赢得了爱美人士的肯定和好评', 0.00, NULL, NULL, NULL);
 INSERT INTO `sys_user` VALUES (6, NULL, 'doctor4', '医师4', '00', '', '', '0', '/profile/avatar/2024/02/28/blob_20240228220749A001.png', '$2a$10$ZPBbQB2ryAQVfhEDjKEAA.uiuRHdedFdhbL7QHx3yJ.Ank0QvaWd.', '0', '0', '127.0.0.1', '2024-03-05 14:47:19', 'admin', '2024-03-03 11:43:30', 'admin', '2024-03-05 14:47:19', '亚太地区面部整形美容美白外科学会会员，根据多年的不断研究，2006-2009年在东莞市大学临川医学院学习，在精细五官整形、微创注射、自体脂肪注射美容等积累了丰富的经验，为患者提供优质的美容服务，具有***的正畸技术和服务理念， 擅长:眼部面部轮廓胸部，其自然逼真的效果受到患者的高度好评，编写了5篇论文，赢得了爱美人士的肯定和好评', 0.00, NULL, NULL, NULL);

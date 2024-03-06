@@ -1,16 +1,12 @@
 <template>
 	<view class="content">
-		<van-swipe :autoplay="3000" :height="200">
-			<van-swipe-item>
-				<img v-lazy="project.image" style="width: 100%;height: 200px;" />
-			</van-swipe-item>
-		</van-swipe>
-		<view>
+		<u-image width="100%" height="300px" :src="project.image"></u-image>
+		<view style="margin-bottom: 50px;">
 			<uni-card margin="0">
 				<view style="font-size: 16px;font-weight: bold;color: #000;">{{project.name}}</view>
 				<view style="font-size: 14px;margin-top: 10px;">{{project.descript}}</view>
 				<view style="font-size: 20px;color: red;margin-top: 10px;margin-bottom: 10px;">￥{{project.price}}</view>
-				<u-parse :content="project.detail" ></u-parse>
+				<u-parse :content="project.detail"></u-parse>
 			</uni-card>
 			<pretty-times ref="prettyTimes" @change="appointSubmit" :timeInterval="1" :dateArr="dateArr"
 				:timeArr="timeArr" :scheduleList="scheduleList" @selectDate="selectDate"></pretty-times>
@@ -68,15 +64,13 @@
 			},
 			successPayHandle: function() {
 				this.cancelPayHandle()
-				this.$dialog.confirm({
-					title: '是否确认支付',
-				}).then(() => {
+				this.$modal.confirm('是否确认支付').then(() => {
 					Api.addAppointment({
 						scheduleId: this.scheduleId,
 						projectId: this.project.id,
 						totalPrice: this.project.price,
 					}).then(res => {
-						this.$toast(res.msg);
+						this.$modal.showToast(res.msg)
 						this.getScheduleList()
 						this.getUser()
 						this.$refs.prettyTimes.initOnload()

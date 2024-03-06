@@ -1,10 +1,8 @@
 <template>
 	<view class="content">
 		<view class="me-head">
-			<van-tabs v-model="tabActive" @click="changeTab">
-				<van-tab v-for="(tab, index) in tabList" :title="tab.name" :key="index">
-				</van-tab>
-			</van-tabs>
+			<u-tabs-swiper activeColor="#f29100" ref="tabs" :list="tabList" :current="tabActive" @change="changeTab"
+				:is-scroll="false"></u-tabs-swiper>
 		</view>
 		<view class="me-center">
 			<z-paging ref="paging" v-model="appointmentList" @query="getAppointmentList" safe-area-inset-bottom
@@ -18,13 +16,12 @@
 									<text>{{item.orderNo}}</text>
 								</view>
 								<view class="pay-type" :class="getStatusClass(item.status)">
-									<text>{{tabList[item.status === '0' ? 0 : (item.status === '2' ? 1 : 2)].name}}</text>
+									<text>{{tabList[item.status === '1' ? 0 : (item.status === '2' ? 1 : 2)].name}}</text>
 								</view>
 							</view>
-							<van-divider style="margin: 0 !important;" />
 							<view class="item-content">
 								<view class="item-left">
-									<img v-lazy="item.image" style="width: 70px;height: 70px;" />
+									<u-image width="70px" height="70px" mode="widthFix" :src="item.image"></u-image>
 								</view>
 								<view class="item-right">
 									<view class="item-right-v1">
@@ -47,7 +44,8 @@
 										<text class="rate-text1">年龄：{{item.age}}</text>
 									</view>
 									<view class="item-right-v1 induce">
-										<text class="rate-text1">肤质：{{skinTypeOptions.find(f => f.value === item.skin).text}}</text>
+										<text
+											class="rate-text1">肤质：{{skinTypeOptions.find(f => f.value === item.skin).text}}</text>
 									</view>
 									<view class="item-right-v2">
 										<view class="v2-fh">￥<text class="v2-price">{{item.totalPrice}}</text></view>
@@ -56,13 +54,12 @@
 								</view>
 							</view>
 
-							<van-divider style="margin: 0 !important;" />
-							<view class="item-btom" v-if="item.status == 0 && user.roles[0].roleKey === 'common'">
+							<view class="item-btom" v-if="item.status == 1 && user.roles[0].roleKey === 'common'">
 								<view @click="cancelClick(item.id)">
 									<view class="item-btom-btn">取消</view>
 								</view>
 							</view>
-							<view class="item-btom" v-if="item.status == 0 && user.roles[0].roleKey === 'doctor'">
+							<view class="item-btom" v-if="item.status == 1 && user.roles[0].roleKey === 'doctor'">
 								<view @click="completeClick(item.id)">
 									<view class="item-btom-btn complete">完成</view>
 								</view>
@@ -76,16 +73,14 @@
 				</view>
 			</z-paging>
 		</view>
-		<van-dialog v-model="showEvaluate" title="评价" show-cancel-button @confirm="submitEvaluate">
-			<van-field label-align="center" v-model="evaluateForm.comment" label="内容" type="textarea" maxlength="50"
-				rows="2" autosize show-word-limit placeholder="请输入评价内容" />
-			<van-field label-align="center" label="评分">
-				<template #input>
-					<van-rate v-model="evaluateForm.score" :size="25" color="#ffd21e" void-icon="star"
-						void-color="#eee" />
-				</template>
-			</van-field>
-		</van-dialog>
+		<u-modal v-model="showEvaluate" title="评价" show-cancel-button @confirm="submitEvaluate">
+			<view class="slot-content">
+				<u-field v-model="evaluateForm.comment" label="内容" placeholder="请输入评价内容" type="textarea">
+				</u-field>
+				<u-rate :count="5" v-model="evaluateForm.score" active-color="#ffd21e" inactive-color="#eee"
+					gutter="20"></u-rate>
+			</view>
+		</u-modal>
 	</view>
 </template>
 
@@ -108,7 +103,7 @@
 						name: '已取消'
 					}
 				],
-				status: 0,
+				status: 1,
 				showEvaluate: false,
 				evaluateForm: {
 					comment: '',
@@ -139,7 +134,8 @@
 				})
 			},
 			changeTab(e) {
-				this.status = e === 0 ? '0' : (e === 1 ? '2' : '3')
+				this.tabActive = e
+				this.status = e === 0 ? '1' : (e === 1 ? '2' : '3')
 				this.$refs.paging.reload()
 			},
 			getAppointmentList(pageNum, pageSize) {
@@ -168,26 +164,22 @@
 			},
 			// 取消
 			cancelClick(orderId) {
-				this.$dialog.confirm({
-					title: '是否取消预约',
-				}).then(() => {
+				this.$modal.confirm('是否取消预约').then(() => {
 					Api.cancelAppointment({
 						id: orderId
 					}).then(res => {
-						this.$toast(res.msg);
+						this.$modal.showToast(res.msg)
 						this.$refs.paging.reload()
 					})
 				})
 			},
 			// 完成
 			completeClick(orderId) {
-				this.$dialog.confirm({
-					title: '是否完成预约',
-				}).then(() => {
+				this.$modal.confirm('是否完成预约').then(() => {
 					Api.completeAppointment({
 						id: orderId
 					}).then(res => {
-						this.$toast(res.msg);
+						this.$modal.showToast(res.msg)
 						this.$refs.paging.reload()
 					})
 				})
@@ -201,7 +193,7 @@
 			// 提交评价
 			submitEvaluate() {
 				Api.addEvaluate(this.evaluateForm).then(res => {
-					this.$toast(res.msg);
+					this.$modal.showToast(res.msg)
 					this.$refs.paging.reload()
 				})
 			},

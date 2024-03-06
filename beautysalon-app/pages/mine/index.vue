@@ -21,36 +21,36 @@
 		<view class="bg-gray center">
 			<view class="center-list margin-top">
 				<view class="center-list-item border-bottom" @click="handleToAppointment">
-					<text class="list-icon color-1"><van-icon name="sign" /></text>
+					<text class="list-icon color-1"><u-icon name="calendar"></u-icon></text>
 					<text class="list-text">我的预约</text>
-					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+					<text class="navigat-arrow"><u-icon name="arrow-right"></u-icon></text>
 				</view>
 				<view class="center-list-item border-bottom" @click="handleToOrder">
-					<text class="list-icon color-1"><van-icon name="shop-o" /></text>
+					<text class="list-icon color-2"><u-icon name="order"></u-icon></text>
 					<text class="list-text">我的订单</text>
-					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+					<text class="navigat-arrow"><u-icon name="arrow-right"></u-icon></text>
 				</view>
 				<view class="center-list-item border-bottom" @click="handleToInfo">
-					<text class="list-icon color-1"><van-icon name="contact-o" /></text>
+					<text class="list-icon color-3"><u-icon name="account"></u-icon></text>
 					<text class="list-text">个人信息</text>
-					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+					<text class="navigat-arrow"><u-icon name="arrow-right"></u-icon></text>
 				</view>
 				<view class="center-list-item" @click="handleToMessage">
-					<text class="list-icon color-1"><van-icon name="chat-o" /></text>
+					<text class="list-icon color-4"><u-icon name="chat"></u-icon></text>
 					<text class="list-text">我的留言</text>
-					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+					<text class="navigat-arrow"><u-icon name="arrow-right"></u-icon></text>
 				</view>
 			</view>
 			<view class="center-list">
 				<view class="center-list-item border-bottom" @click="handleToEditInfo">
-					<text class="list-icon color-2"><van-icon name="more-o" /></text>
+					<text class="list-icon color-1"><u-icon name="edit-pen"></u-icon></text>
 					<text class="list-text">编辑资料</text>
-					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+					<text class="navigat-arrow"><u-icon name="arrow-right"></u-icon></text>
 				</view>
 				<view class="center-list-item" @click="handleToSetting">
-					<text class="list-icon color-1"><van-icon name="setting-o" /></text>
+					<text class="list-icon color-2"><u-icon name="setting"></u-icon></text>
 					<text class="list-text">应用设置</text>
-					<text class="navigat-arrow"><van-icon name="arrow" /></text>
+					<text class="navigat-arrow"><u-icon name="arrow-right"></u-icon></text>
 				</view>
 			</view>
 		</view>

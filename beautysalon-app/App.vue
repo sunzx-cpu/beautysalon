@@ -30,6 +30,6 @@
 </script>
 
 <style lang="scss">
-  @import '@/node_modules/vant/lib/index.css';
+	@import "uview-ui/index.scss";
   @import '@/static/scss/index.scss'
 </style>

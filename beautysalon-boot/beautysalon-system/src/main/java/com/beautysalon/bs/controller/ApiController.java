@@ -103,7 +103,7 @@ public class ApiController extends BaseController {
         BsProject project = bsProjectService.getById(bsOrder.getProjectId());
         bsOrder.setDoctorId(project.getUserId());
         bsOrder.setOrderType("0");
-        bsOrder.setStatus("0");
+        bsOrder.setStatus("1");
         bsOrder.setTotalNum(0L);
         bsOrder.setWorkDate(schedule.getWorkDate());
         bsOrder.setStartTime(schedule.getStartTime());
@@ -279,7 +279,9 @@ public class ApiController extends BaseController {
             bsOrder.setTotalNum(1L);
             bsOrder.setOrderNo(IdUtil.getSnowflakeNextIdStr());
             bsOrderService.save(bsOrder);
-            bsCartService.removeById(bsOrder.getCartId());
+            if (bsOrder.getCartId() != null) {
+                bsCartService.removeById(bsOrder.getCartId());
+            }
         });
         return success("下单成功");
     }

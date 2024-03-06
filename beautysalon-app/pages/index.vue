@@ -1,44 +1,39 @@
 <template>
 	<view class="content">
-		<van-swipe :autoplay="3000" :height="150">
-			<van-swipe-item v-for="(image, index) in images" :key="index">
-				<img v-lazy="image" style="width: 100%;height: 150px;" />
-			</van-swipe-item>
-		</van-swipe>
+		<u-swiper :list="images" mode="rect" height="350"></u-swiper>
 
 		<uni-section title="项目分类" type="line" titleFontSize="16px"></uni-section>
-		<van-grid :column-num="3" :icon-size="35">
-			<van-grid-item v-for="(category, index) in categoryList" :key="index" @click="clickCategory(category)">
-				<template #icon>
-					<img v-lazy="category.cover" style="width: 60px;height: 60px;" />
-				</template>
-				<template #text>
-					<view>{{category.name}}</view>
-				</template>
-			</van-grid-item>
-		</van-grid>
+		<u-grid :border="false" style="background-color: #fff;">
+			<u-grid-item v-for="(category, index) in categoryList" :key="index" @click="clickCategory(category)">
+				<u-image :showLoading="true" :src="category.cover" width="50px" height="50px"></u-image>
+				<text class="grid-text">{{category.name}}</text>
+			</u-grid-item>
+		</u-grid>
 
 		<uni-section title="预约项目" type="line" titleFontSize="16px"></uni-section>
-		<z-paging ref="paging" v-model="projectList" safe-area-inset-bottom use-page-scroll @query="getProjectList">
-			<van-card :style="index === 0 ? 'margin-top: 0;' : ''" v-for="(project, index) in projectList" :key="index"
-				lazy-load>
-				<template #thumb>
-					<image mode="widthFix" :src="project.image"></image>
-				</template>
-				<template #title>
-					<view style="font-weight: bold;font-size: 16px;">{{project.name}}</view>
-				</template>
-				<template #desc>
-					<view style="font-size: 14px;">{{project.descript}}</view>
-				</template>
-				<template #price>
-					<view style="font-size: 16px;color: red;">￥{{project.price}}</view>
-				</template>
-				<template #footer>
-					<van-button size="mini" type="primary" @click="appointment(project)">预约</van-button>
-				</template>
-			</van-card>
-		</z-paging>
+		<view class="gl-body">
+			<z-paging ref="paging" v-model="projectList" safe-area-inset-bottom :refresher-enabled="false" use-page-scroll @query="getProjectList">
+				<u-row>
+					<u-col :span="6" v-for="(project, index) in projectList" :key="index">
+						<view class="gl-img" :class="{ odd: index % 2 === 0, even: index % 2 !== 0 }">
+							<u-card @click="appointment(project)" :head-border-bottom="false" :foot-border-top="false"
+								padding="0" margin="0" :show-head="false" :border="false">
+								<view class="" slot="body">
+									<view class="u-body-item u-flex u-border-bottom u-col-between u-p-t-0">
+										<u-image width="100%" mode="widthFix" :src="project.image"></u-image>
+									</view>
+								</view>
+								<view class="" slot="foot">
+									<view class="gl-name">{{project.name}}</view>
+									<view class="gl-descript">{{project.descript}}</view>
+									<view class="gl-price">￥{{project.price}}</view>
+								</view>
+							</u-card>
+						</view>
+					</u-col>
+				</u-row>
+			</z-paging>
+		</view>
 	</view>
 </template>
 
@@ -103,5 +98,46 @@
 	}
 </script>
 
-<style>
+<style lang="scss">
+	.gl-body {
+		padding-bottom: 0;
+		padding-bottom: constant(safe-area-inset-bottom);
+		padding-bottom: env(safe-area-inset-bottom);
+	}
+
+	.gl-title {
+		padding: 20rpx;
+	}
+
+	.odd {
+		margin-left: 20rpx;
+		margin-right: 5rpx;
+		margin-top: 20rpx;
+	}
+
+	.even {
+		margin-right: 20rpx;
+		margin-left: 5rpx;
+		margin-top: 20rpx;
+	}
+
+	.gl-name {
+		font-size: 30rpx;
+		color: #000;
+		font-weight: bold;
+		text-align: center;
+	}
+
+	.gl-descript {
+		font-size: 28rpx;
+		text-align: center;
+	}
+
+	.gl-price {
+		padding-top: 10rpx;
+		font-size: 30rpx;
+		color: #ff0000;
+		text-align: center;
+		font-weight: bold;
+	}
 </style>

@@ -1,151 +1,146 @@
 {
-  "pages": [{
-    "path": "pages/login",
-    "style": {
-      "navigationBarTitleText": "登录"
-    }
-  }, {
-    "path": "pages/register",
-    "style": {
-      "navigationBarTitleText": "注册"
-    }
-  }, {
-    "path": "pages/index",
-    "style": {
-      "navigationBarTitleText": "项目预约",
-      "navigationStyle": "custom"
-    }
-  }, {
-    "path": "pages/online_consultation/index",
-    "style": {
-      "navigationBarTitleText": "线上问诊"
-    }
-  }, {
-    "path": "pages/mine/index",
-    "style": {
-      "navigationBarTitleText": "我的"
-    }
-  }, {
-    "path": "pages/mine/avatar/index",
-    "style": {
-      "navigationBarTitleText": "修改头像"
-    }
-  }, {
-    "path": "pages/mine/info/index",
-    "style": {
-      "navigationBarTitleText": "个人信息"
-    }
-  }, {
-    "path": "pages/mine/info/edit",
-    "style": {
-      "navigationBarTitleText": "编辑资料"
-    }
-  }, {
-    "path": "pages/mine/pwd/index",
-    "style": {
-      "navigationBarTitleText": "修改密码"
-    }
-  }, {
-    "path": "pages/mine/setting/index",
-    "style": {
-      "navigationBarTitleText": "应用设置"
-    }
-  },
-  {
-  	"path" : "pages/project/index",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "项目列表",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/project/appointment",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "预约",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/mine/appointment/index",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "我的预约",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/mine/message/index",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "我的留言",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/online_shop/index",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "线上商城",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/online_shop/detail",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "商品详情",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/online_shop/cart",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "购物车",
-  		"enablePullDownRefresh" : false
-  	}
-  },
-  {
-  	"path" : "pages/mine/order/index",
-  	"style" : 
-  	{
-  		"navigationBarTitleText" : "我的订单",
-  		"enablePullDownRefresh" : false
-  	}
-  }],
-  "tabBar": {
-    "color": "#000000",
-    "selectedColor": "#000000",
-    "borderStyle": "white",
-    "backgroundColor": "#ffffff",
-    "list": [{
-        "pagePath": "pages/index",
-        "iconPath": "static/images/tabbar/xmyy.png",
-        "selectedIconPath": "static/images/tabbar/xmyy_.png",
-        "text": "项目预约"
-      }, {
-        "pagePath": "pages/online_consultation/index",
-        "iconPath": "static/images/tabbar/xswz.png",
-        "selectedIconPath": "static/images/tabbar/xswz_.png",
-        "text": "线上问诊"
-      }, {
-        "pagePath": "pages/online_shop/index",
-        "iconPath": "static/images/tabbar/xssc.png",
-        "selectedIconPath": "static/images/tabbar/xssc_.png",
-        "text": "线上商城"
-      }, {
-        "pagePath": "pages/mine/index",
-        "iconPath": "static/images/tabbar/wd.png",
-        "selectedIconPath": "static/images/tabbar/wd_.png",
-        "text": "我的"
-      }
-    ]
-  },
-  "globalStyle": {
-    "navigationBarTextStyle": "black",
-    "navigationBarTitleText": "beautysalon-app",
-    "navigationBarBackgroundColor": "#FFFFFF"
-  }
+	"easycom": {
+		"^u-(.*)": "uview-ui/components/u-$1/u-$1.vue"
+	},
+	"pages": [{
+			"path": "pages/login",
+			"style": {
+				"navigationBarTitleText": "登录"
+			}
+		}, {
+			"path": "pages/register",
+			"style": {
+				"navigationBarTitleText": "注册"
+			}
+		}, {
+			"path": "pages/index",
+			"style": {
+				"navigationBarTitleText": "项目预约",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/online_consultation/index",
+			"style": {
+				"navigationBarTitleText": "线上问诊"
+			}
+		}, {
+			"path": "pages/mine/index",
+			"style": {
+				"navigationBarTitleText": "我的"
+			}
+		}, {
+			"path": "pages/mine/avatar/index",
+			"style": {
+				"navigationBarTitleText": "修改头像"
+			}
+		}, {
+			"path": "pages/mine/info/index",
+			"style": {
+				"navigationBarTitleText": "个人信息"
+			}
+		}, {
+			"path": "pages/mine/info/edit",
+			"style": {
+				"navigationBarTitleText": "编辑资料"
+			}
+		}, {
+			"path": "pages/mine/pwd/index",
+			"style": {
+				"navigationBarTitleText": "修改密码"
+			}
+		}, {
+			"path": "pages/mine/setting/index",
+			"style": {
+				"navigationBarTitleText": "应用设置"
+			}
+		},
+		{
+			"path": "pages/project/index",
+			"style": {
+				"navigationBarTitleText": "项目列表",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/project/appointment",
+			"style": {
+				"navigationBarTitleText": "预约",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/mine/appointment/index",
+			"style": {
+				"navigationBarTitleText": "我的预约",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/mine/message/index",
+			"style": {
+				"navigationBarTitleText": "我的留言",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/online_shop/index",
+			"style": {
+				"navigationBarTitleText": "线上商城",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/online_shop/detail",
+			"style": {
+				"navigationBarTitleText": "商品详情",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/online_shop/cart",
+			"style": {
+				"navigationBarTitleText": "购物车",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/mine/order/index",
+			"style": {
+				"navigationBarTitleText": "我的订单",
+				"enablePullDownRefresh": false
+			}
+		}
+	],
+	"tabBar": {
+		"color": "#000000",
+		"selectedColor": "#000000",
+		"borderStyle": "white",
+		"backgroundColor": "#ffffff",
+		"list": [{
+			"pagePath": "pages/index",
+			"iconPath": "static/images/tabbar/xmyy.png",
+			"selectedIconPath": "static/images/tabbar/xmyy_.png",
+			"text": "项目预约"
+		}, {
+			"pagePath": "pages/online_consultation/index",
+			"iconPath": "static/images/tabbar/xswz.png",
+			"selectedIconPath": "static/images/tabbar/xswz_.png",
+			"text": "线上问诊"
+		}, {
+			"pagePath": "pages/online_shop/index",
+			"iconPath": "static/images/tabbar/xssc.png",
+			"selectedIconPath": "static/images/tabbar/xssc_.png",
+			"text": "线上商城"
+		}, {
+			"pagePath": "pages/mine/index",
+			"iconPath": "static/images/tabbar/wd.png",
+			"selectedIconPath": "static/images/tabbar/wd_.png",
+			"text": "我的"
+		}]
+	},
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "beautysalon-app",
+		"navigationBarBackgroundColor": "#FFFFFF"
+	}
 }

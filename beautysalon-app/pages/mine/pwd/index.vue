@@ -10,7 +10,7 @@
       <uni-forms-item name="confirmPassword" label="确认密码">
         <uni-easyinput type="password" v-model="user.confirmPassword" placeholder="请确认新密码" />
       </uni-forms-item>
-	  <van-button round type="danger" @click="submit" block>提交</van-button>
+	  <u-button type="error" @click="submit">提交</u-button>
     </uni-forms>
   </view>
 </template>

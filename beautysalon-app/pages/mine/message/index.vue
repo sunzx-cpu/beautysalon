@@ -41,10 +41,12 @@
 		<view v-if="messageList">
 			<view class="no-comment" v-if="messageList.length === 0">暂无评论，快来抢占沙发吧~</view>
 		</view>
-		<van-dialog v-model="showMessage" title="回复" show-cancel-button @confirm="submitMessage">
-			<van-field label-align="center" v-model="messageForm.comment" label="内容" type="textarea" maxlength="50"
-				rows="2" autosize show-word-limit placeholder="请输入回复内容" />
-		</van-dialog>
+		<u-modal v-model="showMessage" title="回复" show-cancel-button @confirm="submitMessage">
+			<view class="slot-content">
+				<u-field v-model="messageForm.comment" label="内容" placeholder="请输入回复内容" type="textarea">
+				</u-field>
+			</view>
+		</u-modal>
 	</view>
 </template>
 
@@ -87,7 +89,7 @@
 			// 提交评价
 			submitMessage() {
 				Api.addMessage(this.messageForm).then(res => {
-					this.$toast(res.msg);
+					this.$modal.showToast(res.msg)
 					this.getMessageList()
 				})
 			}

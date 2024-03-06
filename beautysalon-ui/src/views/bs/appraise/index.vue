@@ -7,9 +7,6 @@
             :value="dict.value" />
         </el-select>
       </el-form-item>
-      <el-form-item label="父评价id" prop="parentId">
-        <el-input v-model="queryParams.parentId" placeholder="请输入父评价id" clearable @keyup.enter.native="handleQuery" />
-      </el-form-item>
       <el-form-item label="分数" prop="score">
         <el-input v-model="queryParams.score" placeholder="请输入分数" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
@@ -20,14 +17,14 @@
     </el-form>
 
     <el-row :gutter="10" class="mb8">
-      <el-col :span="1.5">
+      <!-- <el-col :span="1.5">
         <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="handleAdd"
           v-hasPermi="['bs:appraise:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button type="success" plain icon="el-icon-edit" size="mini" :disabled="single" @click="handleUpdate"
           v-hasPermi="['bs:appraise:edit']">修改</el-button>
-      </el-col>
+      </el-col> -->
       <el-col :span="1.5">
         <el-button type="danger" plain icon="el-icon-delete" size="mini" :disabled="multiple" @click="handleDelete"
           v-hasPermi="['bs:appraise:remove']">删除</el-button>
@@ -53,18 +50,12 @@
       <el-table-column label="项目id" align="center" prop="projectId" />
       <el-table-column label="分数" align="center" prop="score" />
       <el-table-column label="评论内容" align="center" prop="comment" />
-      <el-table-column label="评论图片" align="center" prop="pics" width="100">
-
-        <template slot-scope="scope">
-          <image-preview :src="scope.row.pics" :width="50" :height="50" />
-        </template>
-      </el-table-column>
       <el-table-column label="备注" align="center" prop="remark" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
 
         <template slot-scope="scope">
-          <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
-            v-hasPermi="['bs:appraise:edit']">修改</el-button>
+          <!-- <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
+            v-hasPermi="['bs:appraise:edit']">修改</el-button> -->
           <el-button size="mini" type="text" icon="el-icon-delete" @click="handleDelete(scope.row)"
             v-hasPermi="['bs:appraise:remove']">删除</el-button>
         </template>
@@ -77,8 +68,8 @@
     <!-- 添加或修改评价对话框 -->
     <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
       <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="类型 0评价 1回复 2留言" prop="type">
-          <el-select v-model="form.type" placeholder="请选择类型 0评价 1回复 2留言">
+        <el-form-item label="类型" prop="type">
+          <el-select v-model="form.type" placeholder="请选择类型">
             <el-option v-for="dict in dict.type.appraise_type" :key="dict.value" :label="dict.label"
               :value="dict.value"></el-option>
           </el-select>
@@ -91,12 +82,6 @@
         </el-form-item>
         <el-form-item label="评论内容" prop="comment">
           <el-input v-model="form.comment" type="textarea" placeholder="请输入内容" />
-        </el-form-item>
-        <el-form-item label="评论图片" prop="pics">
-          <image-upload v-model="form.pics" />
-        </el-form-item>
-        <el-form-item label="删除标志" prop="delFlag">
-          <el-input v-model="form.delFlag" placeholder="请输入删除标志" />
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="form.remark" placeholder="请输入备注" />

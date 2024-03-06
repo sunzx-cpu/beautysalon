@@ -15,7 +15,7 @@
           <uni-data-checkbox v-model="user.sex" :localdata="sexs" />
         </uni-forms-item>
       </uni-forms>
-	  <van-button round type="danger" @click="submit" block>提交</van-button>
+	  <u-button type="primary" @click="submit">提交</u-button>
     </view>
   </view>
 </template>

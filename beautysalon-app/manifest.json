@@ -1,5 +1,5 @@
 {
-    "name" : "若依移动端",
+    "name" : "beautysalon-app",
     "appid" : "__UNI__25A9D80",
     "description" : "",
     "versionName" : "1.1.0",
@@ -41,7 +41,7 @@
     },
     "quickapp" : {},
     "mp-weixin" : {
-        "appid" : "wxccd7e2a0911b3397",
+        "appid" : "",
         "setting" : {
             "urlCheck" : false,
             "es6" : false,
@@ -60,7 +60,7 @@
             "port" : 9090,
             "https" : false
         },
-        "title" : "RuoYi-App",
+        "title" : "beautysalon-app",
         "router" : {
             "mode" : "hash",
             "base" : "./"

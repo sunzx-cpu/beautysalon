@@ -1,20 +1,70 @@
 {
-    "id": "suixiang-jhpay",
-    "name": "jhpay几何支付收银台",
-    "displayName": "jhpay几何支付收银台",
-    "version": "1.03",
-    "description": "支持支付宝、微信、银联，H5、APP、微信小程序、公众号多个平台适用。",
+    "id": "rv-cart",
+    "displayName": "购物车插件",
+    "version": "1.0.2",
+    "description": "一个简单购物车插件，支持app.h5,小程序，价格计算，需要引入（uView2），支持下拉刷新",
     "keywords": [
-        "支付",
-        "收银台",
-        "联合支付",
-        "支付宝",
-        "微信支付"
+        "vue3",
+        "uniapp",
+        "uView"
     ],
+    "repository": "",
+    "engines": {
+        "HBuilderX": "^3.1.0"
+    },
     "dcloudext": {
         "category": [
             "前端组件",
             "通用组件"
         ]
-    }
+    },
+    "uni_modules": {
+        "dependencies": [],
+        "encrypt": [],
+        "platforms": {
+            "cloud": {
+                "tcb": "u",
+                "aliyun": "u"
+            },
+            "client": {
+                "Vue": {
+                    "vue2": "u",
+                    "vue3": "u"
+                },
+                "App": {
+                    "app-vue": "u",
+                    "app-nvue": "u"
+                },
+                "H5-mobile": {
+                    "Safari": "u",
+                    "Android Browser": "u",
+                    "微信浏览器(Android)": "u",
+                    "QQ浏览器(Android)": "u"
+                },
+                "H5-pc": {
+                    "Chrome": "u",
+                    "IE": "u",
+                    "Edge": "u",
+                    "Firefox": "u",
+                    "Safari": "u"
+                },
+                "小程序": {
+                    "微信": "u",
+                    "阿里": "u",
+                    "百度": "u",
+                    "字节跳动": "u",
+                    "QQ": "u",
+                    "钉钉": "u",
+                    "快手": "u",
+                    "飞书": "u",
+                    "京东": "u"
+                },
+                "快应用": {
+                    "华为": "u",
+                    "联盟": "u"
+                }
+            }
+        }
+    },
+    "name": "购物车插件"
 }

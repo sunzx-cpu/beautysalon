@@ -17,7 +17,7 @@
 							<van-divider style="margin: 0 !important;" />
 							<view class="item-content">
 								<view class="item-left">
-									<img v-lazy="item.image" style="width: 70px;height: 70px;" />
+									<u-image width="70px" height="70px" mode="widthFix" :src="item.image"></u-image>
 								</view>
 								<view class="item-right">
 									<view class="item-right-v1">

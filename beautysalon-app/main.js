@@ -6,11 +6,8 @@ import './permission' // permission
 import { getDicts } from "@/api/system/dict/data";
 Vue.use(plugins)
 
-import Vant from './node_modules/vant/lib/vant';
-import { Lazyload } from 'vant';
-
-Vue.use(Vant);
-Vue.use(Lazyload);
+import uView from "uview-ui";
+Vue.use(uView);
 
 Vue.config.productionTip = false
 Vue.prototype.$store = store
